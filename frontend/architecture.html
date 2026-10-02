@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartWater | Proposed Architecture</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8fc;
+            color: #17324d;
+        }
+
+        /* NAVBAR */
+        nav {
+            height: 64px;
+            background: #0b2d4d;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            color: white;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #32b7e8;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #45c6f0;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #0b2d4d, #125b82);
+            color: white;
+            padding: 65px 8%;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 800px;
+            line-height: 1.7;
+            color: #d9edf7;
+            font-size: 17px;
+        }
+
+        /* CONTENT */
+        .container {
+            width: 84%;
+            max-width: 1200px;
+            margin: 50px auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #60788c;
+        }
+
+        /* ARCHITECTURE CARDS */
+        .architecture {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 28px;
+            border: 1px solid #dce8f1;
+            box-shadow: 0 5px 18px rgba(20, 60, 90, 0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(20, 60, 90, 0.15);
+        }
+
+        .number {
+            width: 42px;
+            height: 42px;
+            background: #1388cf;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: #60788c;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .card ul {
+            padding-left: 20px;
+            color: #496579;
+            line-height: 1.8;
+        }
+
+        /* FLOW */
+        .flow {
+            background: white;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 5px 20px rgba(20, 60, 90, 0.08);
+            text-align: center;
+        }
+
+        .flow-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .flow-item {
+            background: #e8f5fc;
+            border: 1px solid #a9d9ef;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .arrow {
+            font-size: 24px;
+            color: #1388cf;
+        }
+
+        /* BENEFITS */
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .benefit {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #1388cf;
+            box-shadow: 0 4px 15px rgba(20, 60, 90, 0.07);
+        }
+
+        .benefit h3 {
+            margin-bottom: 8px;
+        }
+
+        .benefit p {
+            color: #60788c;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: 60px;
+            background: #092641;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media(max-width: 800px) {
+            .architecture,
+            .benefits {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            nav {
+                padding: 0 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">💧 Smart<span>Water</span></div>
+
+    <div>
+        <a href="index.html">Home</a>
+        <a href="architecture.html">Proposed Architecture</a>
+        <a href="dashboard.html">Dashboard</a>
+    </div>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Proposed System Architecture</h1>
+
+    <p>
+        SmartWater combines real-time water quality sensing, ESP32-based
+        control, automatic purification, backend analysis and a web dashboard
+        to detect and prevent contaminated water from reaching households.
+    </p>
+</section>
+
+
+<!-- ARCHITECTURE -->
+<div class="container">
+
+    <div class="section-title">
+        <h2>Six-Layer Architecture</h2>
+        <p>
+            Each layer performs a specific function in the water monitoring
+            and purification process.
+        </p>
+    </div>
+
+
+    <div class="architecture">
+
+        <!-- 1 -->
+        <div class="card">
+            <div class="number">1</div>
+
+            <h3>Sensing Layer</h3>
+
+            <p>
+                The sensing layer continuously measures important water
+                quality parameters from the pipeline.
+            </p>
+
+            <ul>
+                <li>pH sensor</li>
+                <li>TDS sensor</li>
+                <li>Turbidity sensor</li>
+                <li>Temperature sensor</li>
+                <li>ORP sensor</li>
+                <li>Bacterial indicator</li>
+            </ul>
+        </div>
+
+
+        <!-- 2 -->
+        <div class="card">
+            <div class="number">2</div>
+
+            <h3>Edge Control Layer – ESP32</h3>
+
+            <p>
+                The ESP32 receives sensor readings and performs the first
+                level of water-quality checking.
+            </p>
+
+            <ul>
+                <li>Reads sensor values</li>
+                <li>Checks safe limits</li>
+                <li>Controls relay module</li>
+                <li>Controls solenoid valve</li>
+                <li>Records sensor readings</li>
+            </ul>
+        </div>
+
+
+        <!-- 3 -->
+        <div class="card">
+            <div class="number">3</div>
+
+            <h3>Treatment Layer</h3>
+
+            <p>
+                When unsafe water is detected, the appropriate purification
+                process is activated before the water reaches the household.
+            </p>
+
+            <ul>
+                <li>Sediment filtration</li>
+                <li>Activated carbon filtration</li>
+                <li>UV sterilization / chlorination</li>
+                <li>RO treatment when required</li>
+            </ul>
+        </div>
+
+
+        <!-- 4 -->
+        <div class="card">
+            <div class="number">4</div>
+
+            <h3>Data Layer</h3>
+
+            <p>
+                Sensor readings are stored in CSV format for analysis,
+                comparison and verification.
+            </p>
+
+            <ul>
+                <li>Timestamp</li>
+                <li>Raw / treated stage</li>
+                <li>Sensor readings</li>
+                <li>Laboratory contamination result</li>
+                <li>Detection decision</li>
+            </ul>
+        </div>
+
+
+        <!-- 5 -->
+        <div class="card">
+            <div class="number">5</div>
+
+            <h3>Backend Layer – Flask API</h3>
+
+            <p>
+                The Flask backend processes uploaded sensor data and
+                communicates the analysis results to the dashboard.
+            </p>
+
+            <ul>
+                <li>CSV validation</li>
+                <li>Water quality limit checking</li>
+                <li>Raw vs treated comparison</li>
+                <li>Sensor decision verification</li>
+                <li>Detection result generation</li>
+            </ul>
+        </div>
+
+
+        <!-- 6 -->
+        <div class="card">
+            <div class="number">6</div>
+
+            <h3>Frontend Dashboard</h3>
+
+            <p>
+                The dashboard presents the processed information in a
+                simple visual format for monitoring and decision-making.
+            </p>
+
+            <ul>
+                <li>Water quality status</li>
+                <li>Sensor readings</li>
+                <li>Contamination detection</li>
+                <li>Treatment comparison</li>
+                <li>Alerts and results</li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- DATA FLOW -->
+<div class="container">
+
+    <div class="section-title">
+        <h2>System Data Flow</h2>
+        <p>How water moves through the SmartWater system</p>
+    </div>
+
+    <div class="flow">
+
+        <div class="flow-box">
+
+            <div class="flow-item">Raw Water</div>
+
+            <div class="arrow">→</div>
+
+            <div class="flow-item">Sensors</div>
+
+            <div class="arrow">→</div>
+
+            <div class="flow-item">ESP32</div>
+
+            <div class="arrow">→</div>
+
+            <div class="flow-item">Quality Check</div>
+
+            <div class="arrow">→</div>
+
+            <div class="flow-item">Treatment</div>
+
+            <div class="arrow">→</div>
+
+            <div class="flow-item">Re-check</div>
+
+            <div class="arrow">→</div>
+
+            <div class="flow-item">Smart Valve</div>
+
+            <div class="arrow">→</div>
+
+            <div class="flow-item">Clean Water</div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- BENEFITS -->
+<div class="container">
+
+    <div class="section-title">
+        <h2>Key System Features</h2>
+        <p>Major functions provided by the proposed architecture</p>
+    </div>
+
+    <div class="benefits">
+
+        <div class="benefit">
+            <h3>Real-Time Monitoring</h3>
+            <p>
+                Continuously observes important water quality parameters
+                using multiple sensors.
+            </p>
+        </div>
+
+        <div class="benefit">
+            <h3>Automatic Valve Control</h3>
+            <p>
+                The valve can stop unsafe water from entering the household
+                pipeline.
+            </p>
+        </div>
+
+        <div class="benefit">
+            <h3>Selective Treatment</h3>
+            <p>
+                Treatment methods can be selected according to the detected
+                water-quality problem.
+            </p>
+        </div>
+
+        <div class="benefit">
+            <h3>Sensor Verification</h3>
+            <p>
+                Sensor decisions can be compared with laboratory results
+                using the uploaded data.
+            </p>
+        </div>
+
+        <div class="benefit">
+            <h3>Data Analysis</h3>
+            <p>
+                CSV data can be analyzed through the Flask backend to
+                generate meaningful results.
+            </p>
+        </div>
+
+        <div class="benefit">
+            <h3>Web Dashboard</h3>
+            <p>
+                Water quality information and detection results are presented
+                through a centralized dashboard.
+            </p>
+        </div>
+
+    </div>
+</div>
+
+
+<footer>
+    💧 SmartWater | Smart Drinking Water Pipeline Monitoring System
+</footer>
+
+</body>
+</html>

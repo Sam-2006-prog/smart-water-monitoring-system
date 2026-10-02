@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard · SmartWater</title><link rel="stylesheet" href="css/style.css"></head><body>
+<header><div class="logo">💧 SmartWater</div>
+<nav><a href="index.html">Home</a><a href="architecture.html">Proposed Architecture</a><a class="on" href="dashboard.html">Dashboard</a></nav></header>
+
+<section class="sec"><h2>Water Quality Dashboard</h2>
+<p class="sub">Results are calculated only from the CSV you upload at the bottom of this page.</p>
+<div id="empty" class="empty">No data yet. <a href="#upload">Upload your CSV ↓</a></div>
+<div id="results" hidden>
+<div class="grid3" id="summary"></div>
+<h2 style="margin-top:34px">How the water changes</h2>
+<p class="sub">Before treatment (raw) → after treatment. <span class="key"><b>━</b> raw &nbsp; <i>━</i> treated</span></p>
+<div class="grid" id="params"></div></div></section>
+
+<section class="sec upload" id="upload"><h2>Upload sensor CSV</h2>
+<p class="sub">Required: at least one sensor column. Header names: <code>timestamp</code> <code>stage</code> <code>ph</code> <code>tds</code> <code>turbidity</code> <code>temperature</code> <code>bacteria</code> <code>orp</code> <code>lab_contaminated</code><br>
+<code>stage</code> = raw or treated (needed for the treatment check) · <code>lab_contaminated</code> = 0/1 lab result (needed for the detection check) · optional <code>detected</code> = the ESP32's own 0/1 decision.</p>
+<label class="drop"><input type="file" id="file" accept=".csv"><span id="fname">📂 Click to choose a CSV file</span></label>
+<button class="btn" id="go">Analyze CSV</button><p id="msg"></p></section>
+<footer>💧 SmartWater · Backend must be running: <code>python app.py</code></footer>
+<script src="js/dashboard.js"></script></body></html>

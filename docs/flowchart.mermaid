@@ -1,0 +1,22 @@
+flowchart TD
+A[Raw water enters pipeline] --> B[Inlet sensors: pH, TDS, turbidity, temp, bacteria, ORP]
+B --> C{ESP32 checks safe limits}
+C -->|Safe| D[Valve open]
+C -->|Unsafe| E[Treatment ON: sediment, carbon, UV]
+E --> F[Solenoid valve restricts unsafe flow]
+D --> G[Outlet sensors]
+F --> G
+G --> H[ESP32 logs readings to CSV with stage raw or treated]
+H --> I[User uploads CSV at bottom of Dashboard]
+I --> J[Flask API validates and cleans columns]
+J --> K[Apply safe limits to every reading]
+K --> L{lab_contaminated column present?}
+L -->|Yes| M[Compare sensor decision with lab result: accuracy, recall]
+L -->|No| N[Detection not verified]
+K --> O{Both raw and treated rows present?}
+O -->|Yes| P[Compare raw vs treated: means, within-limit %, unsafe %]
+O -->|No| Q[Treatment not compared]
+M --> R[Dashboard verdicts]
+N --> R
+P --> R
+Q --> R
