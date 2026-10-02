@@ -1,55 +1,259 @@
-// Backend address: same origin when served by Flask (port 5000), otherwise localhost:5000
-const API = location.port === "5000" ? "" : "http://localhost:5000";
-const NAMES = {ph: ["pH", ""], tds: ["TDS", "ppm"], turbidity: ["Turbidity", "NTU"],
-  temperature: ["Temperature", "°C"], bacteria: ["Bacterial count", ""], orp: ["ORP", "mV"]};
-const $ = id => document.getElementById(id);
-const f = v => (v === null || v === undefined) ? "–" : v;
+function loadCSV() {
 
-function spark(raw, tr) {
-  const all = [...raw, ...tr];
-  if (all.length < 2) return "";
-  const min = Math.min(...all), rg = (Math.max(...all) - min) || 1;
-  const line = (a, c) => a.length < 2 ? "" : `<polyline fill="none" stroke="${c}" stroke-width="1.6" points="${
-    a.map((v, i) => `${(i / (a.length - 1) * 200).toFixed(1)},${(38 - (v - min) / rg * 34).toFixed(1)}`).join(" ")}"/>`;
-  return `<svg class="sp" viewBox="0 0 200 40" preserveAspectRatio="none">${line(raw, "#e0673b")}${line(tr, "#139b6d")}</svg>`;
+    const fileInput =
+        document.getElementById("csvFile");
+
+    const file = fileInput.files[0];
+
+    if (!file) {
+
+        alert("Please select a CSV file.");
+
+        return;
+    }
+
+
+    const reader = new FileReader();
+
+
+    reader.onload = function(event) {
+
+        const text = event.target.result;
+
+        processCSV(text);
+
+    };
+
+
+    reader.readAsText(file);
+
 }
 
-function render(d) {
-  $("empty").hidden = true; $("results").hidden = false;
-  const t = d.treatment, s = d.detection, c = d.counts;
-  const cm = s.tp === undefined ? "" : `<table class="cm"><tr><th></th><th>Sensor: unsafe</th><th>Sensor: safe</th></tr>
-    <tr><th>Lab: contaminated</th><td>${s.tp}</td><td class="bad">${s.fn}</td></tr>
-    <tr><th>Lab: clean</th><td class="bad">${s.fp}</td><td>${s.tn}</td></tr></table>
-    <small>Accuracy ${f(s.accuracy)}% · Precision ${f(s.precision)}% · Recall ${f(s.recall)}% (source: ${s.source})</small>`;
-  $("summary").innerHTML = `
-    <div class="verdict ${t.level}"><h3>Is the treatment better?</h3><strong>${t.title}</strong><p>${t.message}</p></div>
-    <div class="verdict ${s.level}"><h3>Do sensors detect contamination correctly?</h3><strong>${s.title}</strong><p>${s.message}</p>${cm}</div>
-    <div class="verdict info"><h3>Data loaded</h3><strong>${d.rows} rows</strong>
-      <p>Raw: ${c.raw} · Treated: ${c.treated} · Other: ${c.other}<br>Columns used: ${d.columns_used.join(", ")}</p>
-      ${d.warnings.map(w => `<p>⚠ ${w}</p>`).join("")}</div>`;
-  $("params").innerHTML = Object.entries(d.parameters).map(([k, p]) => `
-    <div class="reading"><div class="reading-title">${NAMES[k][0]}<span>${NAMES[k][1]}</span></div>
-      <div class="ba"><div><small>Before</small><strong>${f(p.raw_mean)}</strong></div><span>→</span>
-      <div><small>After</small><strong>${f(p.treated_mean)}</strong></div></div>
-      <small>Change: ${p.change_pct === null ? "–" : p.change_pct + "%"} · Within limit: ${f(p.raw_ok)}% → ${f(p.treated_ok)}%</small><br>
-      <span class="badge ${p.status}">${p.status === "n/a" ? "not comparable" : p.status}</span>
-      ${spark(p.raw_series, p.treated_series)}<small class="key">Safe limit: ${p.limit}</small></div>`).join("");
+
+function processCSV(text) {
+
+    const rows =
+        text.trim().split("\n");
+
+
+    if (rows.length < 2) {
+
+        alert("CSV file does not contain enough data.");
+
+        return;
+
+    }
+
+
+    const headers =
+        rows[0].split(",")
+        .map(header => header.trim().toLowerCase());
+
+
+    const data = [];
+
+
+    for (let i = 1; i < rows.length; i++) {
+
+        const values =
+            rows[i].split(",");
+
+        const row = {};
+
+        headers.forEach((header, index) => {
+
+            row[header] =
+                values[index]
+                ? values[index].trim()
+                : "";
+
+        });
+
+        data.push(row);
+
+    }
+
+
+    displayLatestData(data);
+
+    displayTable(headers, data);
+
 }
 
-const msg = (m, err) => { $("msg").textContent = m; $("msg").className = err ? "err" : ""; };
-$("file").onchange = e => $("fname").textContent = "📄 " + (e.target.files[0]?.name || "Click to choose a CSV file");
-$("go").onclick = async () => {
-  const file = $("file").files[0];
-  if (!file) return msg("Choose a CSV file first.", true);
-  msg("Analyzing…");
-  const fd = new FormData(); fd.append("file", file);
-  try {
-    const r = await fetch(API + "/api/analyze", {method: "POST", body: fd});
-    const d = await r.json();
-    if (!r.ok) throw new Error(d.error || "Server error");
-    render(d); msg(`Done: ${d.rows} rows analyzed.`);
-    $("results").scrollIntoView({behavior: "smooth"});
-  } catch (e) {
-    msg(e instanceof TypeError ? "Cannot reach the backend. Start it with: python app.py" : e.message, true);
-  }
-};
+
+function getValue(row, names) {
+
+    for (const name of names) {
+
+        if (row[name] !== undefined) {
+
+            return parseFloat(row[name]);
+
+        }
+
+    }
+
+    return NaN;
+
+}
+
+
+function displayLatestData(data) {
+
+    const latest =
+        data[data.length - 1];
+
+
+    const ph =
+        getValue(latest, ["ph"]);
+
+    const tds =
+        getValue(latest, ["tds"]);
+
+    const turbidity =
+        getValue(latest, ["turbidity"]);
+
+    const temperature =
+        getValue(
+            latest,
+            ["temperature", "temp"]
+        );
+
+    const orp =
+        getValue(latest, ["orp"]);
+
+
+    document.getElementById("ph").innerText =
+        isNaN(ph) ? "--" : ph;
+
+    document.getElementById("tds").innerText =
+        isNaN(tds) ? "--" : tds;
+
+    document.getElementById("turbidity").innerText =
+        isNaN(turbidity) ? "--" : turbidity;
+
+    document.getElementById("temperature").innerText =
+        isNaN(temperature) ? "--" : temperature;
+
+    document.getElementById("orp").innerText =
+        isNaN(orp) ? "--" : orp;
+
+
+    /*
+       Example demonstration limits.
+       Adjust these values according to
+       your project's selected standards.
+    */
+
+    const unsafe =
+        (!isNaN(ph) &&
+            (ph < 6.5 || ph > 8.5))
+
+        ||
+
+        (!isNaN(tds) &&
+            tds > 600)
+
+        ||
+
+        (!isNaN(turbidity) &&
+            turbidity > 5);
+
+
+    const waterStatus =
+        document.getElementById("waterStatus");
+
+    const action =
+        document.getElementById("action");
+
+    const systemStatus =
+        document.getElementById("systemStatus");
+
+
+    systemStatus.innerText =
+        "CSV DATA LOADED";
+
+
+    if (unsafe) {
+
+        waterStatus.innerText =
+            "⚠ ABNORMAL";
+
+        waterStatus.className =
+            "danger-text";
+
+
+        action.innerText =
+            "Treatment / Flow Control";
+
+        action.className =
+            "danger-text";
+
+    }
+
+    else {
+
+        waterStatus.innerText =
+            "✓ WITHIN SET LIMITS";
+
+        waterStatus.className =
+            "safe-text";
+
+
+        action.innerText =
+            "Continue Monitoring";
+
+        action.className =
+            "safe-text";
+
+    }
+
+}
+
+
+function displayTable(headers, data) {
+
+    let html = "<table>";
+
+    html += "<thead><tr>";
+
+
+    headers.forEach(header => {
+
+        html +=
+            `<th>${header}</th>`;
+
+    });
+
+
+    html += "</tr></thead>";
+
+    html += "<tbody>";
+
+
+    data.forEach(row => {
+
+        html += "<tr>";
+
+
+        headers.forEach(header => {
+
+            html +=
+                `<td>${row[header] || ""}</td>`;
+
+        });
+
+
+        html += "</tr>";
+
+    });
+
+
+    html += "</tbody></table>";
+
+
+    document.getElementById(
+        "tableContainer"
+    ).innerHTML = html;
+
+}
