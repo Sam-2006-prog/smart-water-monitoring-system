@@ -1,38 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>SmartWater - Contamination Detection</title>
+    <title>SmartWater | Water Quality Monitoring</title>
 
-    <!-- IMPORTANT: CSS connection -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
+<!-- NAVBAR -->
 <nav class="navbar">
 
     <div class="logo">
-        💧 SmartWater
+        💧 Smart<span>Water</span>
     </div>
 
     <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="architecture.html">Proposed Architecture</a>
+        <a href="index.html" class="active">Home</a>
+        <a href="architecture.html">Architecture</a>
         <a href="dashboard.html">Dashboard</a>
     </div>
 
 </nav>
 
 
+<!-- HERO SECTION -->
 <section class="hero">
 
     <div class="hero-content">
 
-        <p>SMART IoT WATER MONITORING SYSTEM</p>
+        <div class="badge">
+            SMART IoT WATER MONITORING SYSTEM
+        </div>
 
         <h1>
             Smart Drinking Water Pipeline
@@ -40,18 +42,272 @@
         </h1>
 
         <p>
-            A proposed real-time water quality monitoring system
-            designed to detect abnormal water conditions during
-            pipeline transportation and support purification and
-            flow control.
+            A real-time IoT-based system that monitors water quality,
+            detects contamination, supports purification and automatically
+            controls the water flow to protect households.
         </p>
 
-        <a class="btn" href="architecture.html">
-            View Proposed Architecture →
+        <div class="hero-buttons">
+
+            <a href="dashboard.html" class="btn primary">
+                Open Live Dashboard →
+            </a>
+
+            <a href="architecture.html" class="btn secondary">
+                View Architecture
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-card">
+
+        <div class="water-circle">
+            💧
+        </div>
+
+        <h3>Water Quality Status</h3>
+
+        <div class="status-good">
+            ● SYSTEM READY
+        </div>
+
+        <p>
+            Monitoring pH, TDS, turbidity, temperature and ORP
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- SYSTEM FLOW -->
+<section class="section">
+
+    <div class="section-heading">
+        <span>HOW IT WORKS</span>
+        <h2>Smart Water Monitoring Flow</h2>
+
+        <p>
+            The system continuously checks the water and takes action
+            whenever an unsafe condition is detected.
+        </p>
+    </div>
+
+
+    <div class="flow-container">
+
+        <div class="flow-card">
+            <div class="flow-icon">💧</div>
+            <h3>Raw Water</h3>
+            <p>Water enters the monitoring pipeline.</p>
+        </div>
+
+        <div class="flow-arrow">→</div>
+
+        <div class="flow-card">
+            <div class="flow-icon">🔬</div>
+            <h3>Sensors</h3>
+            <p>Quality parameters are measured.</p>
+        </div>
+
+        <div class="flow-arrow">→</div>
+
+        <div class="flow-card">
+            <div class="flow-icon">⚙️</div>
+            <h3>ESP32</h3>
+            <p>Sensor values are processed.</p>
+        </div>
+
+        <div class="flow-arrow">→</div>
+
+        <div class="flow-card">
+            <div class="flow-icon">🧪</div>
+            <h3>Treatment</h3>
+            <p>Unsafe water is purified.</p>
+        </div>
+
+        <div class="flow-arrow">→</div>
+
+        <div class="flow-card">
+            <div class="flow-icon">✅</div>
+            <h3>Safe Water</h3>
+            <p>Water is released after checking.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+<section class="features-section">
+
+    <div class="section-heading light">
+
+        <span>SYSTEM CAPABILITIES</span>
+
+        <h2>What does SmartWater do?</h2>
+
+        <p>
+            The proposed system combines sensing, processing,
+            purification and automatic control.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">🔬</div>
+
+            <h3>Continuous Detection</h3>
+
+            <p>
+                Monitors pH, TDS, turbidity, temperature and ORP
+                to identify abnormal water conditions.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon">🧠</div>
+
+            <h3>Smart Analysis</h3>
+
+            <p>
+                Sensor readings are compared with safe limits
+                to determine whether water is safe or unsafe.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon">⚙️</div>
+
+            <h3>Automatic Valve Control</h3>
+
+            <p>
+                The solenoid valve can stop unsafe water from
+                entering the household pipeline.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon">🧪</div>
+
+            <h3>Water Purification</h3>
+
+            <p>
+                Sediment, activated carbon, UV and other
+                treatment methods can be used according to
+                the detected problem.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+
+            <h3>Data Analysis</h3>
+
+            <p>
+                Sensor data can be uploaded and analyzed
+                using the Flask backend.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon">🚨</div>
+
+            <h3>Contamination Alert</h3>
+
+            <p>
+                The system identifies abnormal readings and
+                provides a clear contamination status.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PARAMETERS -->
+<section class="section">
+
+    <div class="section-heading">
+
+        <span>MONITORED PARAMETERS</span>
+
+        <h2>Water Quality Parameters</h2>
+
+        <p>
+            Multiple parameters are monitored to improve contamination detection.
+        </p>
+
+    </div>
+
+
+    <div class="parameter-grid">
+
+        <div class="parameter">
+            <strong>pH</strong>
+            <span>Acidity / Alkalinity</span>
+        </div>
+
+        <div class="parameter">
+            <strong>TDS</strong>
+            <span>Dissolved Solids</span>
+        </div>
+
+        <div class="parameter">
+            <strong>Turbidity</strong>
+            <span>Water Clarity</span>
+        </div>
+
+        <div class="parameter">
+            <strong>ORP</strong>
+            <span>Oxidation Potential</span>
+        </div>
+
+        <div class="parameter">
+            <strong>Temperature</strong>
+            <span>Water Temperature</span>
+        </div>
+
+        <div class="parameter">
+            <strong>Bacteria</strong>
+            <span>Contamination Indicator</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+<section class="cta">
+
+    <h2>Monitor Water Quality in Real Time</h2>
+
+    <p>
+        Explore the system architecture or open the dashboard
+        to analyze water-quality data.
+    </p>
+
+    <div>
+
+        <a href="dashboard.html" class="btn primary">
+            Open Dashboard →
         </a>
 
-        <a class="btn btn-green" href="dashboard.html">
-            Open Dashboard
+        <a href="architecture.html" class="btn secondary">
+            Explore Architecture
         </a>
 
     </div>
@@ -59,164 +315,23 @@
 </section>
 
 
-<section class="section">
-
-<div class="container">
-
-<h2 class="section-title">
-    Water Monitoring Flow
-</h2>
-
-<div class="flow">
-
-    <div class="flow-box">
-        💧
-        <strong>Raw Water</strong>
-        Source Water
-    </div>
-
-    <div class="arrow">→</div>
-
-    <div class="flow-box">
-        🔬
-        <strong>Sensors</strong>
-        pH • TDS • Turbidity
-    </div>
-
-    <div class="arrow">→</div>
-
-    <div class="flow-box">
-        🧠
-        <strong>ESP32</strong>
-        Processing
-    </div>
-
-    <div class="arrow">→</div>
-
-    <div class="flow-box">
-        ⚙️
-        <strong>Treatment</strong>
-        Sediment • Carbon • UV
-    </div>
-
-    <div class="arrow">→</div>
-
-    <div class="flow-box">
-        💧
-        <strong>Safe Water</strong>
-        Output
-    </div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<section class="section">
-
-<div class="container">
-
-<h2 class="section-title">
-    What does the SmartWater system do?
-</h2>
-
-<div class="cards">
-
-<div class="card">
-
-<div class="icon">🔬</div>
-
-<h3>Continuous Detection</h3>
-
-<p>
-The proposed system monitors important water-quality
-parameters such as pH, TDS, turbidity, temperature
-and ORP.
-</p>
-
-</div>
-
-
-<div class="card">
-
-<div class="icon">🧠</div>
-
-<h3>Smart Analysis</h3>
-
-<p>
-Sensor readings can be analysed to identify values
-outside predefined safe ranges and generate
-contamination alerts.
-</p>
-
-</div>
-
-
-<div class="card">
-
-<div class="icon">⚙️</div>
-
-<h3>Automatic Treatment</h3>
-
-<p>
-The proposed treatment section includes sediment
-filtration, activated carbon filtration and UV
-sterilization.
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<section class="section">
-
-<div class="container">
-
-<h2 class="section-title">
-    Project Demonstration
-</h2>
-
-<div class="card">
-
-<p>
-Since the physical hardware prototype is currently under
-development, this website demonstrates the monitoring
-concept using sample CSV sensor data.
-</p>
-
-<br>
-
-<p>
-The dashboard can be used to upload sensor readings and
-observe water-quality parameters, abnormal values and
-system status.
-</p>
-
-<br>
-
-<a class="btn" href="dashboard.html">
-    Try CSV Dashboard →
-</a>
-
-</div>
-
-</div>
-
-</section>
-
-
+<!-- FOOTER -->
 <footer>
 
-Smart Drinking Water Pipeline Contamination Detection System
+    <div class="logo">
+        💧 Smart<span>Water</span>
+    </div>
+
+    <p>
+        Smart Drinking Water Pipeline Contamination Detection and Monitoring System
+    </p>
+
+    <p class="copyright">
+        © 2026 SmartWater Project
+    </p>
 
 </footer>
+
 
 </body>
 </html>
