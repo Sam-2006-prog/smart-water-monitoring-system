@@ -2,260 +2,738 @@
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
 
-<meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
+    <title>SmartWater | Proposed Architecture</title>
 
-<title>Proposed Architecture - SmartWater</title>
-
-<link rel="stylesheet" href="style.css">
-
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
+<!-- ================= NAVBAR ================= -->
+
 <nav class="navbar">
 
-<div class="logo">
-💧 SmartWater
-</div>
+    <div class="logo">
+        💧 Smart<span>Water</span>
+    </div>
 
-<div class="nav-links">
-
-<a href="index.html">Home</a>
-
-<a href="architecture.html">
-Proposed Architecture
-</a>
-
-<a href="dashboard.html">
-Dashboard
-</a>
-
-</div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="architecture.html" class="active">Architecture</a>
+        <a href="dashboard.html">Dashboard</a>
+    </div>
 
 </nav>
 
 
-<section class="architecture">
+<!-- ================= HEADER ================= -->
 
-<div class="container">
+<section class="architecture-hero">
 
-<h1 class="arch-title">
-Proposed System Architecture
-</h1>
+    <div>
 
-<p class="arch-subtitle">
-Smart Drinking Water Pipeline Contamination Detection
-and Monitoring System
-</p>
+        <div class="small-title">
+            SMART IoT WATER MONITORING SYSTEM
+        </div>
 
+        <h1>
+            Proposed System
+            <span>Architecture</span>
+        </h1>
 
-<div class="arch-flow">
+        <p>
+            A real-time pipeline monitoring system that senses water quality,
+            analyzes contamination, selects suitable treatment and controls
+            the water flow using an automatic smart valve.
+        </p>
 
-
-<div class="arch-box">
-
-<h3>💧 1. RAW WATER SOURCE</h3>
-
-<p>
-Water enters the pipeline from the raw-water source.
-The proposed system monitors the water while it is
-being transported.
-</p>
-
-</div>
-
-
-<div class="arch-arrow">↓</div>
-
-
-<div class="arch-box">
-
-<h3>🔬 2. WATER QUALITY SENSORS</h3>
-
-<p>
-Multiple sensors collect water-quality parameters.
-</p>
-
-<div class="sensor-list">
-
-<span class="sensor">pH</span>
-
-<span class="sensor">TDS</span>
-
-<span class="sensor">Turbidity</span>
-
-<span class="sensor">Temperature</span>
-
-<span class="sensor">ORP</span>
-
-</div>
-
-</div>
-
-
-<div class="arch-arrow">↓</div>
-
-
-<div class="arch-box">
-
-<h3>🧠 3. ESP32 PROCESSING & CONTROL</h3>
-
-<p>
-The ESP32 receives sensor readings and processes
-the collected information for monitoring and control.
-</p>
-
-</div>
-
-
-<div class="arch-arrow">↓</div>
-
-
-<div class="arch-box">
-
-<h3>📊 4. CONTAMINATION ANALYSIS</h3>
-
-<p>
-The collected sensor data is compared with predefined
-water-quality ranges. Abnormal readings can generate
-an alert for further treatment.
-</p>
-
-</div>
-
-
-<div class="arch-arrow">↓</div>
-
-
-<div class="arch-box">
-
-<h3>⚙️ 5. WATER TREATMENT</h3>
-
-<p>
-Proposed treatment sequence:
-</p>
-
-<div class="sensor-list">
-
-<span class="sensor">
-Sediment Filter
-</span>
-
-<span class="sensor">
-Activated Carbon
-</span>
-
-<span class="sensor">
-UV Sterilization
-</span>
-
-<span class="sensor">
-RO if required
-</span>
-
-</div>
-
-</div>
-
-
-<div class="arch-arrow">↓</div>
-
-
-<div class="arch-box">
-
-<h3>🔀 6. FLOW CONTROL</h3>
-
-<p>
-A proposed solenoid valve can control the water flow
-when abnormal conditions are detected.
-</p>
-
-</div>
-
-
-<div class="arch-arrow">↓</div>
-
-
-<div class="arch-box">
-
-<h3>💧 7. TREATED WATER</h3>
-
-<p>
-After the proposed treatment process, water can be
-directed towards the safe-water storage or distribution
-section.
-</p>
-
-</div>
-
-</div>
-
-</div>
+    </div>
 
 </section>
 
+
+<!-- ================= SYSTEM STATUS ================= -->
 
 <section class="section">
 
-<div class="container">
+    <div class="section-title">
 
-<h2 class="section-title">
-System Explanation
-</h2>
+        <span>LIVE SYSTEM</span>
 
-<div class="cards">
+        <h2>Working Model Simulation</h2>
 
-<div class="card">
+        <p>
+            Run the simulation to see how SmartWater detects unsafe water,
+            performs treatment and controls the pipeline.
+        </p>
 
-<h3>Input</h3>
-
-<p>
-Raw water enters the proposed pipeline monitoring system.
-</p>
-
-</div>
+    </div>
 
 
-<div class="card">
+    <div class="control-panel">
 
-<h3>Processing</h3>
+        <div>
 
-<p>
-Sensors collect water-quality data and the ESP32
-processes the readings.
-</p>
+            <div class="system-indicator">
 
-</div>
+                <span id="systemDot"></span>
+
+                <span id="systemStatus">
+                    SYSTEM READY
+                </span>
+
+            </div>
+
+            <p id="systemMessage">
+                Press "Start Monitoring" to begin.
+            </p>
+
+        </div>
 
 
-<div class="card">
+        <div class="control-buttons">
 
-<h3>Output</h3>
+            <button
+                class="start-btn"
+                onclick="startMonitoring()">
 
-<p>
-The system provides monitoring information and can
-support treatment and flow-control decisions.
-</p>
+                ▶ Start Monitoring
 
-</div>
+            </button>
 
-</div>
 
-</div>
+            <button
+                class="reset-btn"
+                onclick="resetSystem()">
+
+                ↻ Reset
+
+            </button>
+
+        </div>
+
+    </div>
 
 </section>
 
 
+<!-- ================= PIPELINE ================= -->
+
+<section class="section">
+
+    <div class="section-title">
+
+        <span>SYSTEM FLOW</span>
+
+        <h2>SmartWater Pipeline</h2>
+
+        <p>
+            Water moves through each stage while the system continuously
+            checks its quality.
+        </p>
+
+    </div>
+
+
+    <div class="pipeline">
+
+        <!-- RAW WATER -->
+
+        <div class="pipeline-stage" id="stage1">
+
+            <div class="stage-icon">
+                💧
+            </div>
+
+            <h3>Raw Water</h3>
+
+            <p>
+                Water source
+            </p>
+
+            <div class="stage-status">
+                Waiting
+            </div>
+
+        </div>
+
+
+        <div class="flow-arrow">
+            →
+        </div>
+
+
+        <!-- SENSORS -->
+
+        <div class="pipeline-stage" id="stage2">
+
+            <div class="stage-icon">
+                🔬
+            </div>
+
+            <h3>Sensor Array</h3>
+
+            <p>
+                pH • TDS • Turbidity
+            </p>
+
+            <div class="stage-status">
+                Waiting
+            </div>
+
+        </div>
+
+
+        <div class="flow-arrow">
+            →
+        </div>
+
+
+        <!-- ESP32 -->
+
+        <div class="pipeline-stage" id="stage3">
+
+            <div class="stage-icon">
+                ⚙️
+            </div>
+
+            <h3>ESP32</h3>
+
+            <p>
+                Edge processing
+            </p>
+
+            <div class="stage-status">
+                Waiting
+            </div>
+
+        </div>
+
+
+        <div class="flow-arrow">
+            →
+        </div>
+
+
+        <!-- ANALYSIS -->
+
+        <div class="pipeline-stage" id="stage4">
+
+            <div class="stage-icon">
+                🧠
+            </div>
+
+            <h3>Analysis</h3>
+
+            <p>
+                Quality check
+            </p>
+
+            <div class="stage-status">
+                Waiting
+            </div>
+
+        </div>
+
+
+        <div class="flow-arrow">
+            →
+        </div>
+
+
+        <!-- TREATMENT -->
+
+        <div class="pipeline-stage" id="stage5">
+
+            <div class="stage-icon">
+                🧪
+            </div>
+
+            <h3>Treatment</h3>
+
+            <p>
+                Purification
+            </p>
+
+            <div class="stage-status">
+                Waiting
+            </div>
+
+        </div>
+
+
+        <div class="flow-arrow">
+            →
+        </div>
+
+
+        <!-- VALVE -->
+
+        <div class="pipeline-stage" id="stage6">
+
+            <div class="stage-icon">
+                🔧
+            </div>
+
+            <h3>Smart Valve</h3>
+
+            <p>
+                Flow control
+            </p>
+
+            <div
+                class="stage-status"
+                id="valveStatus">
+
+                Waiting
+
+            </div>
+
+        </div>
+
+
+        <div class="flow-arrow">
+            →
+        </div>
+
+
+        <!-- SAFE WATER -->
+
+        <div class="pipeline-stage" id="stage7">
+
+            <div class="stage-icon">
+                ✅
+            </div>
+
+            <h3>Safe Water</h3>
+
+            <p>
+                Household supply
+            </p>
+
+            <div class="stage-status">
+                Waiting
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SENSOR PANEL ================= -->
+
+<section class="section">
+
+    <div class="section-title">
+
+        <span>REAL-TIME SENSORS</span>
+
+        <h2>Water Quality Parameters</h2>
+
+    </div>
+
+
+    <div class="sensor-grid">
+
+        <div class="sensor-card">
+
+            <div class="sensor-name">
+                pH
+            </div>
+
+            <div
+                class="sensor-value"
+                id="phValue">
+
+                --
+
+            </div>
+
+            <div class="sensor-limit">
+                Safe range: 6.5 – 8.5
+            </div>
+
+            <div
+                class="sensor-status safe"
+                id="phStatus">
+
+                Waiting
+
+            </div>
+
+        </div>
+
+
+        <div class="sensor-card">
+
+            <div class="sensor-name">
+                TDS
+            </div>
+
+            <div
+                class="sensor-value"
+                id="tdsValue">
+
+                --
+
+            </div>
+
+            <div class="sensor-limit">
+                Target: below 500 mg/L
+            </div>
+
+            <div
+                class="sensor-status safe"
+                id="tdsStatus">
+
+                Waiting
+
+            </div>
+
+        </div>
+
+
+        <div class="sensor-card">
+
+            <div class="sensor-name">
+                Turbidity
+            </div>
+
+            <div
+                class="sensor-value"
+                id="turbidityValue">
+
+                --
+
+            </div>
+
+            <div class="sensor-limit">
+                Target: low turbidity
+            </div>
+
+            <div
+                class="sensor-status safe"
+                id="turbidityStatus">
+
+                Waiting
+
+            </div>
+
+        </div>
+
+
+        <div class="sensor-card">
+
+            <div class="sensor-name">
+                ORP
+            </div>
+
+            <div
+                class="sensor-value"
+                id="orpValue">
+
+                --
+
+            </div>
+
+            <div class="sensor-limit">
+                Disinfection indicator
+            </div>
+
+            <div
+                class="sensor-status safe"
+                id="orpStatus">
+
+                Waiting
+
+            </div>
+
+        </div>
+
+
+        <div class="sensor-card">
+
+            <div class="sensor-name">
+                Temperature
+            </div>
+
+            <div
+                class="sensor-value"
+                id="tempValue">
+
+                --
+
+            </div>
+
+            <div class="sensor-limit">
+                Monitoring parameter
+            </div>
+
+            <div
+                class="sensor-status safe"
+                id="tempStatus">
+
+                Waiting
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= DECISION PANEL ================= -->
+
+<section class="section">
+
+    <div class="decision-panel">
+
+        <div class="decision-left">
+
+            <span>AI / QUALITY DECISION</span>
+
+            <h2 id="decisionTitle">
+                Waiting for sensor data
+            </h2>
+
+            <p id="decisionText">
+                The system will analyze the sensor readings after
+                monitoring starts.
+            </p>
+
+        </div>
+
+
+        <div class="decision-right">
+
+            <div class="decision-box">
+
+                <small>DETECTION</small>
+
+                <strong id="detectionResult">
+                    --
+                </strong>
+
+            </div>
+
+
+            <div class="decision-box">
+
+                <small>TREATMENT</small>
+
+                <strong id="treatmentResult">
+                    --
+                </strong>
+
+            </div>
+
+
+            <div class="decision-box">
+
+                <small>VALVE</small>
+
+                <strong id="decisionValve">
+                    --
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ARCHITECTURE DETAILS ================= -->
+
+<section class="section">
+
+    <div class="section-title">
+
+        <span>SYSTEM LAYERS</span>
+
+        <h2>Architecture Components</h2>
+
+    </div>
+
+
+    <div class="architecture-grid">
+
+
+        <div class="architecture-card">
+
+            <div class="layer-number">
+                01
+            </div>
+
+            <h3>Sensing Layer</h3>
+
+            <p>
+                Sensors continuously collect water quality information
+                from the pipeline.
+            </p>
+
+            <ul>
+                <li>pH</li>
+                <li>TDS</li>
+                <li>Turbidity</li>
+                <li>Temperature</li>
+                <li>ORP</li>
+            </ul>
+
+        </div>
+
+
+        <div class="architecture-card">
+
+            <div class="layer-number">
+                02
+            </div>
+
+            <h3>Edge Control</h3>
+
+            <p>
+                The ESP32 receives sensor readings and controls the
+                field devices.
+            </p>
+
+            <ul>
+                <li>ESP32</li>
+                <li>Relay module</li>
+                <li>Solenoid valve</li>
+                <li>Local decision</li>
+            </ul>
+
+        </div>
+
+
+        <div class="architecture-card">
+
+            <div class="layer-number">
+                03
+            </div>
+
+            <h3>Contamination Analysis</h3>
+
+            <p>
+                Sensor readings are compared with predefined quality
+                limits to identify abnormal conditions.
+            </p>
+
+            <ul>
+                <li>Safe condition</li>
+                <li>Warning condition</li>
+                <li>Danger condition</li>
+                <li>Contamination alert</li>
+            </ul>
+
+        </div>
+
+
+        <div class="architecture-card">
+
+            <div class="layer-number">
+                04
+            </div>
+
+            <h3>Treatment Layer</h3>
+
+            <p>
+                The treatment route can be selected according to the
+                detected water quality problem.
+            </p>
+
+            <ul>
+                <li>Sediment filter</li>
+                <li>Activated carbon</li>
+                <li>UV / chlorination</li>
+                <li>RO when required</li>
+            </ul>
+
+        </div>
+
+
+        <div class="architecture-card">
+
+            <div class="layer-number">
+                05
+            </div>
+
+            <h3>Backend Layer</h3>
+
+            <p>
+                Flask processes CSV data, validates readings and
+                generates analysis results.
+            </p>
+
+            <ul>
+                <li>CSV upload</li>
+                <li>Data validation</li>
+                <li>Quality analysis</li>
+                <li>Result generation</li>
+            </ul>
+
+        </div>
+
+
+        <div class="architecture-card">
+
+            <div class="layer-number">
+                06
+            </div>
+
+            <h3>Dashboard Layer</h3>
+
+            <p>
+                The web dashboard presents sensor readings, alerts,
+                treatment results and system status.
+            </p>
+
+            <ul>
+                <li>Live values</li>
+                <li>Charts</li>
+                <li>Alerts</li>
+                <li>CSV analysis</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
 <footer>
 
-SmartWater | Proposed Architecture
+    <div class="logo">
+        💧 Smart<span>Water</span>
+    </div>
+
+    <p>
+        Smart Drinking Water Pipeline Contamination Detection
+        and Monitoring System
+    </p>
+
+    <small>
+        © 2026 SmartWater
+    </small>
 
 </footer>
 
-</body>
 
+<script src="js/architecture.js"></script>
+
+</body>
 </html>

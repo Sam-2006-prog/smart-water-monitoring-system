@@ -1,259 +1,491 @@
-function loadCSV() {
+let running = false;
+let timer = null;
 
-    const fileInput =
-        document.getElementById("csvFile");
 
-    const file = fileInput.files[0];
+/* =========================
+   START MONITORING
+========================= */
 
-    if (!file) {
+function startMonitoring() {
 
-        alert("Please select a CSV file.");
-
+    if (running) {
         return;
     }
 
+    running = true;
 
-    const reader = new FileReader();
+    document.getElementById("systemStatus").innerText =
+        "MONITORING ACTIVE";
 
+    document.getElementById("systemMessage").innerText =
+        "Sensors are collecting water-quality readings...";
 
-    reader.onload = function(event) {
+    document.getElementById("systemDot").classList.add("active");
 
-        const text = event.target.result;
-
-        processCSV(text);
-
-    };
-
-
-    reader.readAsText(file);
+    runPipeline();
 
 }
 
 
-function processCSV(text) {
+/* =========================
+   PIPELINE SIMULATION
+========================= */
 
-    const rows =
-        text.trim().split("\n");
+function runPipeline() {
 
+    clearStages();
 
-    if (rows.length < 2) {
+    activateStage("stage1");
 
-        alert("CSV file does not contain enough data.");
+    setTimeout(() => {
 
-        return;
+        activateStage("stage2");
 
-    }
+        generateSensorValues();
 
-
-    const headers =
-        rows[0].split(",")
-        .map(header => header.trim().toLowerCase());
-
-
-    const data = [];
+    }, 1000);
 
 
-    for (let i = 1; i < rows.length; i++) {
+    setTimeout(() => {
 
-        const values =
-            rows[i].split(",");
+        activateStage("stage3");
 
-        const row = {};
-
-        headers.forEach((header, index) => {
-
-            row[header] =
-                values[index]
-                ? values[index].trim()
-                : "";
-
-        });
-
-        data.push(row);
-
-    }
+    }, 2200);
 
 
-    displayLatestData(data);
+    setTimeout(() => {
 
-    displayTable(headers, data);
+        activateStage("stage4");
 
-}
+        analyzeWater();
+
+    }, 3400);
 
 
-function getValue(row, names) {
+    setTimeout(() => {
 
-    for (const name of names) {
+        activateStage("stage5");
 
-        if (row[name] !== undefined) {
+    }, 4800);
 
-            return parseFloat(row[name]);
 
-        }
+    setTimeout(() => {
 
-    }
+        activateStage("stage6");
 
-    return NaN;
+    }, 6000);
+
+
+    setTimeout(() => {
+
+        activateStage("stage7");
+
+        finishMonitoring();
+
+    }, 7200);
 
 }
 
 
-function displayLatestData(data) {
+/* =========================
+   SENSOR VALUES
+========================= */
 
-    const latest =
-        data[data.length - 1];
+function generateSensorValues() {
+
+    /*
+       These are demonstration values.
+
+       Later these can be replaced with
+       real ESP32 / Flask values.
+    */
+
+    let ph =
+        (6.8 + Math.random() * 1.4).toFixed(2);
+
+    let tds =
+        Math.floor(250 + Math.random() * 450);
+
+    let turbidity =
+        (1 + Math.random() * 7).toFixed(2);
+
+    let orp =
+        Math.floor(400 + Math.random() * 250);
+
+    let temperature =
+        (25 + Math.random() * 6).toFixed(1);
 
 
-    const ph =
-        getValue(latest, ["ph"]);
+    document.getElementById("phValue").innerText =
+        ph;
 
-    const tds =
-        getValue(latest, ["tds"]);
+    document.getElementById("tdsValue").innerText =
+        tds + " mg/L";
 
-    const turbidity =
-        getValue(latest, ["turbidity"]);
+    document.getElementById("turbidityValue").innerText =
+        turbidity + " NTU";
 
-    const temperature =
-        getValue(
-            latest,
-            ["temperature", "temp"]
-        );
+    document.getElementById("orpValue").innerText =
+        orp + " mV";
 
-    const orp =
-        getValue(latest, ["orp"]);
-
-
-    document.getElementById("ph").innerText =
-        isNaN(ph) ? "--" : ph;
-
-    document.getElementById("tds").innerText =
-        isNaN(tds) ? "--" : tds;
-
-    document.getElementById("turbidity").innerText =
-        isNaN(turbidity) ? "--" : turbidity;
-
-    document.getElementById("temperature").innerText =
-        isNaN(temperature) ? "--" : temperature;
-
-    document.getElementById("orp").innerText =
-        isNaN(orp) ? "--" : orp;
+    document.getElementById("tempValue").innerText =
+        temperature + " °C";
 
 
     /*
-       Example demonstration limits.
-       Adjust these values according to
-       your project's selected standards.
+       Store values for analysis.
     */
 
-    const unsafe =
-        (!isNaN(ph) &&
-            (ph < 6.5 || ph > 8.5))
+    window.waterData = {
 
-        ||
+        ph: parseFloat(ph),
 
-        (!isNaN(tds) &&
-            tds > 600)
+        tds: tds,
 
-        ||
+        turbidity: parseFloat(turbidity),
 
-        (!isNaN(turbidity) &&
-            turbidity > 5);
+        orp: orp,
 
+        temperature: parseFloat(temperature)
 
-    const waterStatus =
-        document.getElementById("waterStatus");
+    };
 
-    const action =
-        document.getElementById("action");
-
-    const systemStatus =
-        document.getElementById("systemStatus");
+}
 
 
-    systemStatus.innerText =
-        "CSV DATA LOADED";
+/* =========================
+   WATER ANALYSIS
+========================= */
 
+function analyzeWater() {
+
+    let data = window.waterData;
+
+
+    let unsafe = false;
+
+    let treatment = "Normal monitoring";
+
+
+    /* pH */
+
+    if (data.ph < 6.5 || data.ph > 8.5) {
+
+        unsafe = true;
+
+        document.getElementById("phStatus").innerText =
+            "UNSAFE";
+
+        document.getElementById("phStatus").className =
+            "sensor-status danger";
+
+    } else {
+
+        document.getElementById("phStatus").innerText =
+            "SAFE";
+
+        document.getElementById("phStatus").className =
+            "sensor-status safe";
+
+    }
+
+
+    /* TDS */
+
+    if (data.tds > 500) {
+
+        unsafe = true;
+
+        treatment = "RO Treatment";
+
+        document.getElementById("tdsStatus").innerText =
+            "HIGH";
+
+        document.getElementById("tdsStatus").className =
+            "sensor-status danger";
+
+    } else {
+
+        document.getElementById("tdsStatus").innerText =
+            "NORMAL";
+
+        document.getElementById("tdsStatus").className =
+            "sensor-status safe";
+
+    }
+
+
+    /* Turbidity */
+
+    if (data.turbidity > 5) {
+
+        unsafe = true;
+
+        treatment =
+            "Sediment + Activated Carbon";
+
+        document.getElementById("turbidityStatus").innerText =
+            "HIGH";
+
+        document.getElementById("turbidityStatus").className =
+            "sensor-status danger";
+
+    } else {
+
+        document.getElementById("turbidityStatus").innerText =
+            "NORMAL";
+
+        document.getElementById("turbidityStatus").className =
+            "sensor-status safe";
+
+    }
+
+
+    /* ORP */
+
+    if (data.orp < 450) {
+
+        unsafe = true;
+
+        treatment =
+            "UV / Chlorination";
+
+        document.getElementById("orpStatus").innerText =
+            "LOW";
+
+        document.getElementById("orpStatus").className =
+            "sensor-status warning";
+
+    } else {
+
+        document.getElementById("orpStatus").innerText =
+            "NORMAL";
+
+        document.getElementById("orpStatus").className =
+            "sensor-status safe";
+
+    }
+
+
+    /* Temperature */
+
+    document.getElementById("tempStatus").innerText =
+        "MONITORED";
+
+
+    /* FINAL DECISION */
 
     if (unsafe) {
 
-        waterStatus.innerText =
-            "⚠ ABNORMAL";
+        document.getElementById("decisionTitle").innerText =
+            "Contamination Detected";
 
-        waterStatus.className =
+        document.getElementById("decisionText").innerText =
+            "One or more water-quality parameters are outside the demonstration safe limits. Treatment is activated before supply.";
+
+        document.getElementById("detectionResult").innerText =
+            "DANGER";
+
+        document.getElementById("detectionResult").className =
+            "danger-text";
+
+        document.getElementById("treatmentResult").innerText =
+            treatment;
+
+        document.getElementById("decisionValve").innerText =
+            "CLOSED";
+
+        document.getElementById("decisionValve").className =
             "danger-text";
 
 
-        action.innerText =
-            "Treatment / Flow Control";
+        document.getElementById("valveStatus").innerText =
+            "CLOSED";
 
-        action.className =
-            "danger-text";
+        document.getElementById("valveStatus").className =
+            "stage-status danger";
+
+        document.getElementById("systemMessage").innerText =
+            "Unsafe water detected. Treatment activated and smart valve closed.";
 
     }
 
     else {
 
-        waterStatus.innerText =
-            "✓ WITHIN SET LIMITS";
+        document.getElementById("decisionTitle").innerText =
+            "Water Quality Normal";
 
-        waterStatus.className =
+        document.getElementById("decisionText").innerText =
+            "All demonstration parameters are within the configured monitoring limits.";
+
+        document.getElementById("detectionResult").innerText =
+            "SAFE";
+
+        document.getElementById("detectionResult").className =
+            "safe-text";
+
+        document.getElementById("treatmentResult").innerText =
+            "Not required";
+
+        document.getElementById("decisionValve").innerText =
+            "OPEN";
+
+        document.getElementById("decisionValve").className =
             "safe-text";
 
 
-        action.innerText =
-            "Continue Monitoring";
+        document.getElementById("valveStatus").innerText =
+            "OPEN";
 
-        action.className =
-            "safe-text";
+        document.getElementById("valveStatus").className =
+            "stage-status safe";
+
+        document.getElementById("systemMessage").innerText =
+            "Water quality is within the configured monitoring limits.";
+    }
+
+}
+
+
+/* =========================
+   FINISH
+========================= */
+
+function finishMonitoring() {
+
+    document.getElementById("systemStatus").innerText =
+        "MONITORING COMPLETE";
+
+    document.getElementById("systemDot").classList.add("active");
+
+    running = false;
+
+}
+
+
+/* =========================
+   ACTIVATE STAGE
+========================= */
+
+function activateStage(id) {
+
+    let stage =
+        document.getElementById(id);
+
+    if (!stage) {
+        return;
+    }
+
+    stage.classList.add("active");
+
+    let status =
+        stage.querySelector(".stage-status");
+
+    if (status) {
+
+        status.innerText =
+            "ACTIVE";
+
+        status.className =
+            "stage-status active";
 
     }
 
 }
 
 
-function displayTable(headers, data) {
+/* =========================
+   CLEAR STAGES
+========================= */
 
-    let html = "<table>";
+function clearStages() {
 
-    html += "<thead><tr>";
+    for (let i = 1; i <= 7; i++) {
 
+        let stage =
+            document.getElementById("stage" + i);
 
-    headers.forEach(header => {
+        if (stage) {
 
-        html +=
-            `<th>${header}</th>`;
+            stage.classList.remove("active");
 
-    });
+            let status =
+                stage.querySelector(".stage-status");
 
+            if (status) {
 
-    html += "</tr></thead>";
+                status.innerText =
+                    "Waiting";
 
-    html += "<tbody>";
+                status.className =
+                    "stage-status";
 
+            }
 
-    data.forEach(row => {
+        }
 
-        html += "<tr>";
+    }
 
-
-        headers.forEach(header => {
-
-            html +=
-                `<td>${row[header] || ""}</td>`;
-
-        });
-
-
-        html += "</tr>";
-
-    });
+}
 
 
-    html += "</tbody></table>";
+/* =========================
+   RESET
+========================= */
+
+function resetSystem() {
+
+    clearTimeout(timer);
+
+    running = false;
+
+    clearStages();
 
 
-    document.getElementById(
-        "tableContainer"
-    ).innerHTML = html;
+    document.getElementById("systemStatus").innerText =
+        "SYSTEM READY";
+
+
+    document.getElementById("systemMessage").innerText =
+        'Press "Start Monitoring" to begin.';
+
+
+    document.getElementById("systemDot").classList.remove("active");
+
+
+    document.getElementById("phValue").innerText =
+        "--";
+
+    document.getElementById("tdsValue").innerText =
+        "--";
+
+    document.getElementById("turbidityValue").innerText =
+        "--";
+
+    document.getElementById("orpValue").innerText =
+        "--";
+
+    document.getElementById("tempValue").innerText =
+        "--";
+
+
+    document.getElementById("decisionTitle").innerText =
+        "Waiting for sensor data";
+
+
+    document.getElementById("decisionText").innerText =
+        "The system will analyze the sensor readings after monitoring starts.";
+
+
+    document.getElementById("detectionResult").innerText =
+        "--";
+
+
+    document.getElementById("treatmentResult").innerText =
+        "--";
+
+
+    document.getElementById("decisionValve").innerText =
+        "--";
 
 }
