@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,18 +9,27 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Water Quality Dashboard</title>
+    <title>AQUORA | Water Quality Dashboard</title>
 
-    <link rel="stylesheet" href="style.css">
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
 </head>
 
 
 <body>
 
-<header>
 
-    <div class="logo">💧 SmartWater</div>
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <div class="logo">
+        💧 AQUORA
+        <span>SMART WATER</span>
+    </div>
 
     <nav>
 
@@ -31,8 +41,8 @@
             Proposed Architecture
         </a>
 
-        <a class="active"
-           href="dashboard.html">
+        <a href="dashboard.html"
+           class="active">
             Dashboard
         </a>
 
@@ -41,131 +51,158 @@
 </header>
 
 
-<section class="page-title">
+<!-- DASHBOARD HEADER -->
 
-    <span class="tag">
-        SIMULATION DASHBOARD
-    </span>
+<section class="dashboard-header">
 
-    <h1>
-        Water Quality Monitoring Dashboard
-    </h1>
+    <div>
 
-    <p>
-        Upload sensor CSV data to simulate real-time
-        water-quality monitoring.
-    </p>
+        <span>LIVE SIMULATION</span>
 
-</section>
-
-
-<section class="dashboard-section">
-
-
-    <div class="simulation-warning">
-
-        <strong>⚠ Simulation Mode</strong>
+        <h1>Water Quality Dashboard</h1>
 
         <p>
-            Physical sensors are not connected yet.
-            Upload a CSV file containing sample sensor
-            readings to demonstrate the monitoring system.
+            Analyze sensor readings, data completeness and water-quality thresholds.
         </p>
 
     </div>
 
+    <div class="dashboard-status">
 
-    <!-- CSV UPLOAD -->
+        <span class="online-dot"></span>
 
-    <div class="upload-box">
+        Browser analysis ready
 
-        <h2>📁 Upload Sensor CSV</h2>
+    </div>
+
+</section>
+
+
+<!-- CSV UPLOAD -->
+
+<section class="upload-section">
+
+    <div class="upload-box" id="uploadBox">
+
+        <div class="upload-icon">
+            ↑
+        </div>
+
+        <h2>Upload Sensor CSV</h2>
 
         <p>
-            Select a CSV file containing water-quality readings.
+            Choose or drop a CSV file. Analysis starts automatically and includes every record.
         </p>
 
         <input
             type="file"
             id="csvFile"
             accept=".csv"
+            aria-label="Choose a water quality CSV file"
         >
 
-        <button
-            onclick="loadCSV()"
-            class="primary-btn">
-
-            Load CSV Data
-
-        </button>
+        <p class="csv-help">
+            Required columns: timestamp, ph, tds, turbidity, temperature, bacteria, orp
+        </p>
+        <p id="fileName" class="csv-help">No file selected</p>
+        <p id="uploadMessage" class="upload-message" role="status" aria-live="polite">
+            Select a CSV to begin.
+        </p>
 
     </div>
 
+</section>
 
-    <!-- STATUS -->
+<section class="dashboard-section">
 
-    <div class="dashboard-status">
-
-        <div>
-
-            <span>System Status</span>
-
-            <strong id="systemStatus">
-                Waiting for CSV
-            </strong>
-
+    <div class="dashboard-grid quality-counts">
+        <div class="metric-card">
+            <span>Analyzed records</span>
+            <strong id="recordTotal">--</strong>
+            <small id="analysisFile">No file analyzed</small>
         </div>
+        <div class="metric-card">
+            <span>Complete records</span>
+            <strong id="validRecordCount">--</strong>
+            <small>All six sensor readings valid</small>
+        </div>
+        <div class="metric-card">
+            <span>Incomplete / invalid</span>
+            <strong id="invalidRecordCount">--</strong>
+            <small>At least one missing or invalid reading</small>
+        </div>
+        <div class="metric-card">
+            <span>Missing readings</span>
+            <strong id="missingReadingCount">--</strong>
+            <small>Blank or missing sensor values</small>
+        </div>
+        <div class="metric-card">
+            <span>Invalid readings</span>
+            <strong id="invalidReadingCount">--</strong>
+            <small>Non-numeric sensor values</small>
+        </div>
+        <div class="metric-card">
+            <span>Safe records</span>
+            <strong id="safeCount">--</strong>
+            <small>Complete and within project thresholds</small>
+        </div>
+        <div class="metric-card">
+            <span>Warning records</span>
+            <strong id="warningCount">--</strong>
+            <small>Missing data or near a threshold</small>
+        </div>
+        <div class="metric-card">
+            <span>Unsafe records</span>
+            <strong id="unsafeCount">--</strong>
+            <small>At least one threshold exceeded</small>
+        </div>
+    </div>
+
+</section>
 
 
-        <div>
+<!-- STATUS CARDS -->
+
+<section class="dashboard-section">
+
+    <div class="dashboard-grid">
+
+
+        <div class="metric-card">
 
             <span>Water Status</span>
 
             <strong id="waterStatus">
-                -
+                Waiting
             </strong>
 
-        </div>
-
-
-        <div>
-
-            <span>Recommended Action</span>
-
-            <strong id="action">
-                -
-            </strong>
-
-        </div>
-
-    </div>
-
-
-    <!-- SENSOR CARDS -->
-
-    <div class="sensor-cards">
-
-
-        <div class="sensor-card">
-
-            <span>pH</span>
-
-            <strong id="ph">
-                --
-            </strong>
-
-            <small>
-                Safe range: 6.5 – 8.5
+            <small id="statusText">
+                Upload CSV to begin
             </small>
 
         </div>
 
 
-        <div class="sensor-card">
+        <div class="metric-card">
+
+            <span>pH</span>
+
+            <strong id="phValue">
+                --
+            </strong>
+
+            <small>
+                Safe: 6.5 – 8.5
+            </small>
+
+        </div>
+
+
+        <div class="metric-card">
 
             <span>TDS</span>
 
-            <strong id="tds">
+            <strong id="tdsValue">
                 --
             </strong>
 
@@ -176,11 +213,11 @@
         </div>
 
 
-        <div class="sensor-card">
+        <div class="metric-card">
 
             <span>Turbidity</span>
 
-            <strong id="turbidity">
+            <strong id="turbidityValue">
                 --
             </strong>
 
@@ -191,26 +228,11 @@
         </div>
 
 
-        <div class="sensor-card">
-
-            <span>Temperature</span>
-
-            <strong id="temperature">
-                --
-            </strong>
-
-            <small>
-                °C
-            </small>
-
-        </div>
-
-
-        <div class="sensor-card">
+        <div class="metric-card">
 
             <span>ORP</span>
 
-            <strong id="orp">
+            <strong id="orpValue">
                 --
             </strong>
 
@@ -221,37 +243,261 @@
         </div>
 
 
+        <div class="metric-card">
+            <span>Temperature</span>
+
+            <strong id="temperatureValue">
+                --
+            </strong>
+
+            <small>
+                °C
+            </small>
+
+        </div>
+
+        <div class="metric-card">
+            <span>Bacteria</span>
+            <strong id="bacteriaValue">--</strong>
+            <small>CSV units; −1 treated as missing</small>
+        </div>
+
     </div>
 
+</section>
 
-    <!-- DATA TABLE -->
 
-    <div class="data-table-box">
+<!-- DECISION -->
 
-        <h2>📋 Uploaded Sensor Data</h2>
+<section class="dashboard-section">
 
-        <div id="tableContainer">
+    <div class="decision-card">
 
-            <p>
-                No CSV data loaded yet.
+        <div>
+
+            <span>AI CONTAMINATION ANALYSIS</span>
+
+            <h2 id="riskTitle">
+                Waiting for data
+            </h2>
+
+            <p id="riskReason">
+                Upload a CSV file to identify possible water-quality concerns.
+            </p>
+
+        </div>
+
+
+        <div class="valve-display">
+
+            <span>SMART VALVE</span>
+
+            <strong id="valveStatus">
+                READY
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- RECOMMENDED ACTION -->
+
+<section class="dashboard-section">
+
+    <div class="action-card">
+
+        <div class="action-icon">
+            ⚙
+        </div>
+
+        <div>
+
+            <span>RECOMMENDED ACTION</span>
+
+            <h2 id="recommendation">
+                Waiting for analysis
+            </h2>
+
+            <p id="actionDetails">
+                The system will summarize threshold findings and missing measurements.
             </p>
 
         </div>
 
     </div>
 
+</section>
+
+
+<!-- CHARTS -->
+
+<section class="dashboard-section">
+
+    <div class="section-heading dashboard-heading">
+
+        <span>SENSOR ANALYTICS</span>
+
+        <h2>Water Quality Trends</h2>
+
+    </div>
+
+
+    <div class="charts-grid">
+
+        <div class="chart-card">
+            <h3>pH level · line</h3>
+            <p class="chart-subtitle">Readings over time with the configured acceptable range.</p>
+            <div class="chart-empty" id="phChartEmpty">Upload a CSV to view pH readings.</div>
+            <canvas id="phChart" aria-label="pH readings over time and configured acceptable range" hidden></canvas>
+
+        </div>
+
+        <div class="chart-card">
+            <h3>TDS · bar</h3>
+            <p class="chart-subtitle">CSV-reported ppm values. If derived from electrical conductivity, these values are estimates.</p>
+            <div class="chart-empty" id="tdsChartEmpty">Upload a CSV to view TDS readings.</div>
+            <canvas id="tdsChart" aria-label="Sampled TDS readings in parts per million" hidden></canvas>
+
+        </div>
+
+        <div class="chart-card">
+            <h3>Turbidity · area</h3>
+            <p class="chart-subtitle">Filled trend; red points exceed the configured NTU threshold.</p>
+            <div class="chart-empty" id="turbidityChartEmpty">Upload a CSV to view turbidity readings.</div>
+            <canvas id="turbidityChart" aria-label="Turbidity readings with above-threshold readings highlighted" hidden></canvas>
+
+        </div>
+
+        <div class="chart-card">
+            <h3>ORP · line</h3>
+            <p class="chart-subtitle">Oxidation-reduction potential in mV; no pH limits are applied.</p>
+            <div class="chart-empty" id="orpChartEmpty">Upload a CSV to view ORP readings.</div>
+            <canvas id="orpChart" aria-label="ORP readings in millivolts" hidden></canvas>
+
+        </div>
+
+        <div class="chart-card">
+            <h3>Temperature · histogram</h3>
+            <p class="chart-subtitle">Data-driven bins show the frequency of valid readings.</p>
+            <div class="chart-empty" id="temperatureChartEmpty">Upload a CSV to view temperature distribution.</div>
+            <canvas id="temperatureChart" aria-label="Temperature distribution histogram" hidden></canvas>
+
+        </div>
+
+        <div class="chart-card">
+            <h3>Sensor comparison · normalized</h3>
+            <p class="chart-subtitle">Threshold-margin score: 100 means maximum configured margin; 0 means at or beyond a limit. Not raw units.</p>
+            <div class="chart-empty" id="comparisonChartEmpty">Upload a CSV to compare sensor averages.</div>
+            <canvas id="comparisonChart" aria-label="Threshold-relative normalized average sensor scores" hidden></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Water quality status · doughnut</h3>
+            <p class="chart-subtitle">Each record is Safe, Warning or Unsafe; missing sensor data is never counted as Safe.</p>
+            <div class="chart-empty" id="statusChartEmpty">Upload a CSV to view classified record counts.</div>
+            <canvas id="statusChart" aria-label="Safe, warning and unsafe record counts" hidden></canvas>
+        </div>
+
+    </div>
 
 </section>
 
 
+<!-- DATA TABLE -->
+
+<section class="dashboard-section">
+
+    <div class="table-card">
+
+        <div class="table-header">
+
+            <div>
+
+                <span>UPLOADED DATA</span>
+
+                <h2>Sensor Readings</h2>
+
+            </div>
+
+            <span id="rowCount">
+                No analyzed data
+            </span>
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead id="tableHead"></thead>
+
+                <tbody id="tableBody"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="dashboard-section">
+    <div class="table-card">
+        <div class="table-header">
+            <div>
+                <span>DATA QUALITY</span>
+                <h2>Reading completeness by sensor</h2>
+            </div>
+        </div>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sensor</th>
+                        <th>Valid</th>
+                        <th>Missing</th>
+                        <th>Invalid</th>
+                        <th>Minimum</th>
+                        <th>Average</th>
+                        <th>Maximum</th>
+                    </tr>
+                </thead>
+                <tbody id="qualityTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard-section">
+    <p id="thresholdSummary" class="analysis-disclaimer"></p>
+    <p class="analysis-disclaimer">
+        Demonstration only: these configurable project thresholds are screening indicators, not a
+        certification of drinking-water safety. This analysis does not replace accredited laboratory
+        testing. The CSV does not identify the TDS measurement method, so TDS is treated only as a
+        reported reading and is not assumed to be directly measured.
+    </p>
+</section>
+
+
+<!-- FOOTER -->
+
 <footer>
 
-    Smart Drinking Water Pipeline Contamination Detection and Monitoring System
+    <strong>AQUORA</strong>
+
+    <p>
+        Smart Drinking Water Pipeline Contamination
+        Detection and Monitoring System
+    </p>
 
 </footer>
 
 
-<script src="dashboard.js"></script>
+<script src="js/dashboard.js"></script>
 
 </body>
 

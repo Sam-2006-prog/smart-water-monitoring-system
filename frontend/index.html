@@ -1,57 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>AQUORA | Smart Water Monitoring</title>
 
-    <link rel="stylesheet"
-          href="style.css">
-
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
-
-<nav class="navbar">
+<!-- NAVBAR -->
+<header class="navbar">
 
     <div class="logo">
-        💧 Smart<span>Water</span>
+        💧 AQUORA
+        <span>SMART WATER</span>
     </div>
 
-    <div class="nav-links">
+    <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="architecture.html">Proposed Architecture</a>
+        <a href="dashboard.html">Dashboard</a>
+    </nav>
 
-        <a href="index.html"
-           class="active">
-            Home
-        </a>
-
-        <a href="architecture.html">
-            Proposed Architecture
-        </a>
-
-        <a href="dashboard.html">
-            Dashboard
-        </a>
-
-    </div>
-
-</nav>
+</header>
 
 
 <!-- HERO -->
-
 <section class="hero">
 
     <div class="hero-content">
 
-        <div class="badge">
+        <div class="small-label">
             SMART IoT WATER MONITORING
         </div>
 
@@ -66,15 +48,13 @@
             purification and automatic smart-valve control.
         </p>
 
-        <div class="buttons">
+        <div class="hero-buttons">
 
-            <a href="dashboard.html"
-               class="primary-btn">
+            <a href="dashboard.html" class="primary-btn">
                 Open Dashboard →
             </a>
 
-            <a href="architecture.html"
-               class="secondary-btn">
+            <a href="architecture.html" class="secondary-btn">
                 View Architecture
             </a>
 
@@ -83,32 +63,40 @@
     </div>
 
 
-    <div class="hero-visual">
+    <div class="hero-card">
 
-        <div class="water-circle">
+        <div class="status-dot"></div>
 
-            <div class="water-icon">
-                💧
+        <h3>Water Safety Monitor</h3>
+
+        <p>Continuous Quality Analysis</p>
+
+        <div class="sensor-grid">
+
+            <div>
+                <strong>pH</strong>
+                <span>6.5–8.5</span>
             </div>
 
-            <div class="pulse"></div>
+            <div>
+                <strong>TDS</strong>
+                <span>ppm</span>
+            </div>
+
+            <div>
+                <strong>Turbidity</strong>
+                <span>NTU</span>
+            </div>
+
+            <div>
+                <strong>ORP</strong>
+                <span>mV</span>
+            </div>
 
         </div>
 
-        <div class="sensor sensor1">
-            pH
-        </div>
-
-        <div class="sensor sensor2">
-            TDS
-        </div>
-
-        <div class="sensor sensor3">
-            ORP
-        </div>
-
-        <div class="sensor sensor4">
-            TURBIDITY
+        <div class="safe-message">
+            ✓ Intelligent Water Safety
         </div>
 
     </div>
@@ -116,23 +104,21 @@
 </section>
 
 
-<!-- FEATURES -->
+<!-- INTRODUCTION -->
+<section class="section">
 
-<section class="features">
+    <div class="section-heading">
 
-    <div class="section-title">
-
-        <span>
-            INTELLIGENT WATER SAFETY
-        </span>
+        <span>ABOUT THE SYSTEM</span>
 
         <h2>
             One System. Complete Protection.
         </h2>
 
         <p>
-            AQUORA combines sensing, AI analysis,
-            purification and automated control.
+            AQUORA combines sensing, AI analysis, purification
+            and automated control to protect drinking-water
+            pipelines from contamination.
         </p>
 
     </div>
@@ -140,21 +126,15 @@
 
     <div class="feature-grid">
 
-
         <div class="feature-card">
 
-            <div class="feature-icon">
-                ◉
-            </div>
+            <div class="feature-icon">◉</div>
 
-            <h3>
-                Real-Time Monitoring
-            </h3>
+            <h3>Real-Time Monitoring</h3>
 
             <p>
-                Continuously monitors pH, TDS,
-                turbidity, ORP, temperature and
-                flow conditions.
+                Continuously monitors pH, TDS, turbidity,
+                ORP, temperature and flow conditions.
             </p>
 
         </div>
@@ -162,18 +142,13 @@
 
         <div class="feature-card">
 
-            <div class="feature-icon">
-                AI
-            </div>
+            <div class="feature-icon">AI</div>
 
-            <h3>
-                AI Contamination Detection
-            </h3>
+            <h3>AI Contamination Detection</h3>
 
             <p>
-                Uses multiple sensor readings to
-                identify abnormal water-quality
-                patterns.
+                Uses multiple sensor readings to identify
+                abnormal water-quality patterns.
             </p>
 
         </div>
@@ -181,18 +156,13 @@
 
         <div class="feature-card">
 
-            <div class="feature-icon">
-                ⚙
-            </div>
+            <div class="feature-icon">⚙</div>
 
-            <h3>
-                Smart Valve Control
-            </h3>
+            <h3>Smart Valve Control</h3>
 
             <p>
-                Automatically holds or closes the
-                water pipeline when unsafe quality
-                is detected.
+                Automatically holds or closes the water
+                pipeline when unsafe quality is detected.
             </p>
 
         </div>
@@ -200,18 +170,13 @@
 
         <div class="feature-card">
 
-            <div class="feature-icon">
-                ✓
-            </div>
+            <div class="feature-icon">✓</div>
 
-            <h3>
-                Purification & Verification
-            </h3>
+            <h3>Purification & Verification</h3>
 
             <p>
-                Supports treatment selection and
-                post-treatment verification before
-                safe water is released.
+                Supports treatment selection and post-treatment
+                verification before safe water is released.
             </p>
 
         </div>
@@ -221,61 +186,56 @@
 </section>
 
 
-<!-- SYSTEM FLOW -->
+<!-- PROCESS -->
+<section class="process-section">
 
-<section class="system-section">
+    <div class="section-heading">
 
-    <div class="section-title">
+        <span>SYSTEM WORKFLOW</span>
 
-        <span>
-            AQUORA WORKFLOW
-        </span>
-
-        <h2>
-            From Source to Safe Water
-        </h2>
+        <h2>From Source to Safe Water</h2>
 
     </div>
 
 
-    <div class="flow">
+    <div class="process">
 
-        <div class="flow-box">
-            <strong>01</strong>
+        <div class="process-step">
+            <div>01</div>
             <h3>Water Source</h3>
-            <p>Raw pipeline water</p>
+            <p>Raw water enters the monitoring pipeline.</p>
         </div>
 
-        <div class="arrow">→</div>
+        <div class="process-line"></div>
 
-        <div class="flow-box">
-            <strong>02</strong>
+        <div class="process-step">
+            <div>02</div>
             <h3>Sensor Array</h3>
-            <p>Quality measurements</p>
+            <p>Water quality parameters are measured.</p>
         </div>
 
-        <div class="arrow">→</div>
+        <div class="process-line"></div>
 
-        <div class="flow-box">
-            <strong>03</strong>
+        <div class="process-step">
+            <div>03</div>
             <h3>AI Analysis</h3>
-            <p>Contamination detection</p>
+            <p>Sensor patterns are analyzed for contamination.</p>
         </div>
 
-        <div class="arrow">→</div>
+        <div class="process-line"></div>
 
-        <div class="flow-box">
-            <strong>04</strong>
+        <div class="process-step">
+            <div>04</div>
             <h3>Purification</h3>
-            <p>Targeted treatment</p>
+            <p>Suitable treatment is selected.</p>
         </div>
 
-        <div class="arrow">→</div>
+        <div class="process-line"></div>
 
-        <div class="flow-box">
-            <strong>05</strong>
+        <div class="process-step">
+            <div>05</div>
             <h3>Smart Valve</h3>
-            <p>Safe water delivery</p>
+            <p>Only verified safe water is released.</p>
         </div>
 
     </div>
@@ -284,19 +244,16 @@
 
 
 <!-- FOOTER -->
-
 <footer>
 
-    <strong>SmartWater</strong>
+    <strong>AQUORA</strong>
 
     <p>
-        Smart Drinking Water Pipeline Contamination
-        Detection and Monitoring System
+        Smart Drinking Water Pipeline Contamination Detection
+        and Monitoring System
     </p>
 
 </footer>
 
-
 </body>
-
 </html>
