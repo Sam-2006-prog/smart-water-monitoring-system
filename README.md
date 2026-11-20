@@ -11,10 +11,11 @@ smart-water-monitoring/
 
 ## How to use
 1. Install Python 3.9+ and open a terminal in `backend/`.
-2. `pip install -r requirements.txt`
-3. `python app.py`
-4. Open **http://localhost:5000** (Flask also serves the frontend). You can instead open `frontend/index.html` with VS Code Live Server – the backend just has to be running.
-5. Go Home → Proposed Architecture → Dashboard, scroll to the bottom, choose your CSV, click **Analyze CSV**.
+2. Run `pip install -r requirements.txt`, then `python app.py`.
+3. Open **http://localhost:5000** and choose **Dashboard**.
+4. Select or drop a CSV file. The browser analyzes it automatically; no separate Analyze button is needed.
+
+You can also open `frontend/index.html` with VS Code Live Server to use the static frontend. The browser-based CSV parser and charts load from CDNs, so this option requires an internet connection.
 
 ## CSV format (your own data – no sample data is included)
 Header names are case-insensitive. Use any sensor columns you have.

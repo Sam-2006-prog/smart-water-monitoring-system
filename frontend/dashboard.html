@@ -5,12 +5,11 @@
 <head>
 
     <meta charset="UTF-8">
-
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
-
+    <meta name="description" content="Analyze water-quality sensor CSVs, review threshold screening, and explore readings and data quality in AQUORA.">
+    <meta name="theme-color" content="#f5f8fc">
     <title>AQUORA | Water Quality Dashboard</title>
-
     <link rel="stylesheet" href="css/style.css">
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -21,45 +20,44 @@
 
 <body>
 
+<a class="skip-link" href="#main-content">Skip to content</a>
 
 <!-- NAVBAR -->
-
 <header class="navbar">
-
-    <div class="logo">
-        💧 AQUORA
+    <a class="logo" href="index.html" aria-label="AQUORA home">
+        <span class="logo-name"><svg class="icon logo-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 5.5 11a7 7 0 1 0 13 0L12 3Z"/><path d="M9 15a3.5 3.5 0 0 0 3 2"/></svg>AQUORA</span>
         <span>SMART WATER</span>
-    </div>
-
-    <nav>
-
+    </a>
+    <nav aria-label="Primary navigation">
         <a href="index.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg>
             Home
         </a>
 
         <a href="architecture.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg>
             Proposed Architecture
         </a>
 
         <a href="dashboard.html"
-           class="active">
+           class="active"
+           aria-current="page">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg>
             Dashboard
         </a>
 
     </nav>
-
 </header>
 
-
+<main id="main-content">
 <!-- DASHBOARD HEADER -->
-
-<section class="dashboard-header">
+<section class="dashboard-header" aria-labelledby="dashboard-title">
 
     <div>
 
-        <span>LIVE SIMULATION</span>
+        <span class="section-kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>CSV DATA ANALYSIS</span>
 
-        <h1>Water Quality Dashboard</h1>
+        <h1 id="dashboard-title">Water Quality Dashboard</h1>
 
         <p>
             Analyze sensor readings, data completeness and water-quality thresholds.
@@ -67,9 +65,10 @@
 
     </div>
 
-    <div class="dashboard-status">
+    <div class="dashboard-status" role="status">
 
-        <span class="online-dot"></span>
+        <span class="online-dot" aria-hidden="true"></span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="9"/></svg>
 
         Browser analysis ready
 
@@ -80,15 +79,13 @@
 
 <!-- CSV UPLOAD -->
 
-<section class="upload-section">
+<section class="upload-section" aria-labelledby="upload-title">
 
     <div class="upload-box" id="uploadBox">
 
-        <div class="upload-icon">
-            ↑
-        </div>
+        <div class="upload-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></div>
 
-        <h2>Upload Sensor CSV</h2>
+        <h2 id="upload-title">Upload Sensor CSV</h2>
 
         <p>
             Choose or drop a CSV file. Analysis starts automatically and includes every record.
@@ -102,7 +99,7 @@
         >
 
         <p class="csv-help">
-            Required columns: timestamp, ph, tds, turbidity, temperature, bacteria, orp
+            Required sensor columns: ph, tds, turbidity, temperature, bacteria, orp. Timestamp is optional.
         </p>
         <p id="fileName" class="csv-help">No file selected</p>
         <p id="uploadMessage" class="upload-message" role="status" aria-live="polite">
@@ -117,42 +114,42 @@
 
     <div class="dashboard-grid quality-counts">
         <div class="metric-card">
-            <span>Analyzed records</span>
+            <span class="metric-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h11a2 2 0 0 1 2 2v14H8a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3ZM8 4a3 3 0 0 0-3 3v10a3 3 0 0 1 3-3h13"/></svg>Analyzed records</span>
             <strong id="recordTotal">--</strong>
             <small id="analysisFile">No file analyzed</small>
         </div>
         <div class="metric-card">
-            <span>Complete records</span>
+            <span class="metric-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="9"/></svg>Complete records</span>
             <strong id="validRecordCount">--</strong>
             <small>All six sensor readings valid</small>
         </div>
         <div class="metric-card">
-            <span>Incomplete / invalid</span>
+            <span class="metric-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m10.3 4.3-7 12.1A2 2 0 0 0 5 19.5h14a2 2 0 0 0 1.7-3.1l-7-12.1a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 16h.01"/></svg>Incomplete / invalid</span>
             <strong id="invalidRecordCount">--</strong>
             <small>At least one missing or invalid reading</small>
         </div>
         <div class="metric-card">
-            <span>Missing readings</span>
+            <span class="metric-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>Missing readings</span>
             <strong id="missingReadingCount">--</strong>
             <small>Blank or missing sensor values</small>
         </div>
         <div class="metric-card">
-            <span>Invalid readings</span>
+            <span class="metric-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 7 10 10M17 7 7 17"/><circle cx="12" cy="12" r="9"/></svg>Invalid readings</span>
             <strong id="invalidReadingCount">--</strong>
             <small>Non-numeric sensor values</small>
         </div>
         <div class="metric-card">
-            <span>Safe records</span>
+            <span class="metric-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="9"/></svg>Safe records</span>
             <strong id="safeCount">--</strong>
             <small>Complete and within project thresholds</small>
         </div>
         <div class="metric-card">
-            <span>Warning records</span>
+            <span class="metric-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m10.3 4.3-7 12.1A2 2 0 0 0 5 19.5h14a2 2 0 0 0 1.7-3.1l-7-12.1a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 16h.01"/></svg>Warning records</span>
             <strong id="warningCount">--</strong>
             <small>Missing data or near a threshold</small>
         </div>
         <div class="metric-card">
-            <span>Unsafe records</span>
+            <span class="metric-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m10.3 4.3-7 12.1A2 2 0 0 0 5 19.5h14a2 2 0 0 0 1.7-3.1l-7-12.1a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 16h.01"/></svg>Unsafe records</span>
             <strong id="unsafeCount">--</strong>
             <small>At least one threshold exceeded</small>
         </div>
@@ -170,7 +167,7 @@
 
         <div class="metric-card">
 
-            <span>Water Status</span>
+            <span class="metric-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 5.5 11a7 7 0 1 0 13 0L12 3Z"/></svg>Water Status</span>
 
             <strong id="waterStatus">
                 Waiting
@@ -185,7 +182,7 @@
 
         <div class="metric-card">
 
-            <span>pH</span>
+            <span class="metric-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M5 8h14M7 16h10"/></svg>pH</span>
 
             <strong id="phValue">
                 --
@@ -200,7 +197,7 @@
 
         <div class="metric-card">
 
-            <span>TDS</span>
+            <span class="metric-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9 10h6M9 14h6"/></svg>TDS</span>
 
             <strong id="tdsValue">
                 --
@@ -215,7 +212,7 @@
 
         <div class="metric-card">
 
-            <span>Turbidity</span>
+            <span class="metric-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 5.5 11a7 7 0 1 0 13 0L12 3Z"/><path d="M8.5 14h7"/></svg>Turbidity</span>
 
             <strong id="turbidityValue">
                 --
@@ -230,7 +227,7 @@
 
         <div class="metric-card">
 
-            <span>ORP</span>
+            <span class="metric-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M5 7h14M8 11h8M10 15h4"/></svg>ORP</span>
 
             <strong id="orpValue">
                 --
@@ -244,7 +241,7 @@
 
 
         <div class="metric-card">
-            <span>Temperature</span>
+            <span class="metric-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 14.8V5a3 3 0 0 0-6 0v9.8a5 5 0 1 0 6 0Z"/><path d="M11 12V6"/></svg>Temperature</span>
 
             <strong id="temperatureValue">
                 --
@@ -257,7 +254,7 @@
         </div>
 
         <div class="metric-card">
-            <span>Bacteria</span>
+            <span class="metric-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Bacteria</span>
             <strong id="bacteriaValue">--</strong>
             <small>CSV units; −1 treated as missing</small>
         </div>
@@ -275,7 +272,7 @@
 
         <div>
 
-            <span>AI CONTAMINATION ANALYSIS</span>
+            <span class="section-kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z"/></svg>AI CONTAMINATION ANALYSIS</span>
 
             <h2 id="riskTitle">
                 Waiting for data
@@ -290,7 +287,7 @@
 
         <div class="valve-display">
 
-            <span>SMART VALVE</span>
+            <span class="valve-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>SMART VALVE</span>
 
             <strong id="valveStatus">
                 READY
@@ -309,13 +306,11 @@
 
     <div class="action-card">
 
-        <div class="action-icon">
-            ⚙
-        </div>
+        <div class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></div>
 
         <div>
 
-            <span>RECOMMENDED ACTION</span>
+            <span class="section-kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M5 8h14M7 16h10"/></svg>RECOMMENDED ACTION</span>
 
             <h2 id="recommendation">
                 Waiting for analysis
@@ -338,9 +333,9 @@
 
     <div class="section-heading dashboard-heading">
 
-        <span>SENSOR ANALYTICS</span>
+        <span class="section-kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h4l2.5-7 5 14 2.5-7H21"/></svg>SENSOR ANALYTICS</span>
 
-        <h2>Water Quality Trends</h2>
+        <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg>Water Quality Trends</h2>
 
     </div>
 
@@ -348,7 +343,7 @@
     <div class="charts-grid">
 
         <div class="chart-card">
-            <h3>pH level · line</h3>
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M5 8h14M7 16h10"/></svg>pH level · line</h3>
             <p class="chart-subtitle">Readings over time with the configured acceptable range.</p>
             <div class="chart-empty" id="phChartEmpty">Upload a CSV to view pH readings.</div>
             <canvas id="phChart" aria-label="pH readings over time and configured acceptable range" hidden></canvas>
@@ -356,7 +351,7 @@
         </div>
 
         <div class="chart-card">
-            <h3>TDS · bar</h3>
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9 10h6M9 14h6"/></svg>TDS · bar</h3>
             <p class="chart-subtitle">CSV-reported ppm values. If derived from electrical conductivity, these values are estimates.</p>
             <div class="chart-empty" id="tdsChartEmpty">Upload a CSV to view TDS readings.</div>
             <canvas id="tdsChart" aria-label="Sampled TDS readings in parts per million" hidden></canvas>
@@ -364,7 +359,7 @@
         </div>
 
         <div class="chart-card">
-            <h3>Turbidity · area</h3>
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 5.5 11a7 7 0 1 0 13 0L12 3Z"/><path d="M8.5 14h7"/></svg>Turbidity · area</h3>
             <p class="chart-subtitle">Filled trend; red points exceed the configured NTU threshold.</p>
             <div class="chart-empty" id="turbidityChartEmpty">Upload a CSV to view turbidity readings.</div>
             <canvas id="turbidityChart" aria-label="Turbidity readings with above-threshold readings highlighted" hidden></canvas>
@@ -372,7 +367,7 @@
         </div>
 
         <div class="chart-card">
-            <h3>ORP · line</h3>
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M5 7h14M8 11h8M10 15h4"/></svg>ORP · line</h3>
             <p class="chart-subtitle">Oxidation-reduction potential in mV; no pH limits are applied.</p>
             <div class="chart-empty" id="orpChartEmpty">Upload a CSV to view ORP readings.</div>
             <canvas id="orpChart" aria-label="ORP readings in millivolts" hidden></canvas>
@@ -380,7 +375,7 @@
         </div>
 
         <div class="chart-card">
-            <h3>Temperature · histogram</h3>
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 14.8V5a3 3 0 0 0-6 0v9.8a5 5 0 1 0 6 0Z"/><path d="M11 12V6"/></svg>Temperature · histogram</h3>
             <p class="chart-subtitle">Data-driven bins show the frequency of valid readings.</p>
             <div class="chart-empty" id="temperatureChartEmpty">Upload a CSV to view temperature distribution.</div>
             <canvas id="temperatureChart" aria-label="Temperature distribution histogram" hidden></canvas>
@@ -388,14 +383,14 @@
         </div>
 
         <div class="chart-card">
-            <h3>Sensor comparison · normalized</h3>
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V5M4 19h17"/><path d="M8 15V9M13 15V5M18 15v-3"/></svg>Sensor comparison · normalized</h3>
             <p class="chart-subtitle">Threshold-margin score: 100 means maximum configured margin; 0 means at or beyond a limit. Not raw units.</p>
             <div class="chart-empty" id="comparisonChartEmpty">Upload a CSV to compare sensor averages.</div>
             <canvas id="comparisonChart" aria-label="Threshold-relative normalized average sensor scores" hidden></canvas>
         </div>
 
         <div class="chart-card">
-            <h3>Water quality status · doughnut</h3>
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v9h9"/><path d="M20.5 15A9 9 0 1 1 9 3.5"/></svg>Water quality status · doughnut</h3>
             <p class="chart-subtitle">Each record is Safe, Warning or Unsafe; missing sensor data is never counted as Safe.</p>
             <div class="chart-empty" id="statusChartEmpty">Upload a CSV to view classified record counts.</div>
             <canvas id="statusChart" aria-label="Safe, warning and unsafe record counts" hidden></canvas>
@@ -416,7 +411,7 @@
 
             <div>
 
-                <span>UPLOADED DATA</span>
+                <span class="section-kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>UPLOADED DATA</span>
 
                 <h2>Sensor Readings</h2>
 
@@ -432,6 +427,7 @@
         <div class="table-container">
 
             <table>
+                <caption class="visually-hidden">Preview of uploaded water-quality sensor readings</caption>
 
                 <thead id="tableHead"></thead>
 
@@ -440,6 +436,9 @@
             </table>
 
         </div>
+        <p id="previewEmpty" class="table-empty-state" role="status">
+            Upload a CSV to view sensor readings.
+        </p>
 
     </div>
 
@@ -449,12 +448,13 @@
     <div class="table-card">
         <div class="table-header">
             <div>
-                <span>DATA QUALITY</span>
+                <span class="section-kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg>DATA QUALITY</span>
                 <h2>Reading completeness by sensor</h2>
             </div>
         </div>
         <div class="table-container">
             <table>
+                <caption class="visually-hidden">Reading completeness and summary statistics by sensor</caption>
                 <thead>
                     <tr>
                         <th>Sensor</th>
@@ -469,6 +469,9 @@
                 <tbody id="qualityTableBody"></tbody>
             </table>
         </div>
+        <p id="qualityEmpty" class="table-empty-state" role="status">
+            Sensor completeness and summary statistics will appear after analysis.
+        </p>
     </div>
 </section>
 
@@ -481,7 +484,7 @@
         reported reading and is not assumed to be directly measured.
     </p>
 </section>
-
+</main>
 
 <!-- FOOTER -->
 

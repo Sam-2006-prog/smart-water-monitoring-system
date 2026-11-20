@@ -1,7 +1,6 @@
 "use strict";
 
 const REQUIRED_COLUMNS = [
-    "timestamp",
     "ph",
     "tds",
     "turbidity",
@@ -249,6 +248,8 @@ function resetDashboard() {
     document.getElementById("tableHead").replaceChildren();
     document.getElementById("tableBody").replaceChildren();
     document.getElementById("qualityTableBody").replaceChildren();
+    document.getElementById("previewEmpty").hidden = false;
+    document.getElementById("qualityEmpty").hidden = false;
     Object.values(chartInstances).forEach(chart => chart.destroy());
     Object.keys(chartInstances).forEach(key => delete chartInstances[key]);
     [
@@ -328,13 +329,14 @@ function renderResults(result) {
         ? ""
         : " Chart.js could not load; check your internet connection and reload to enable charts.";
     setMessage(
-        `Analysis complete: all ${numberFormat.format(dataRows)} non-empty records processed; all seven required columns recognized.${parserNote}${chartNote}`,
+        `Analysis complete: all ${numberFormat.format(dataRows)} non-empty records processed; all six required sensor columns recognized.${parserNote}${chartNote}`,
         !chartsAvailable ? "error" : parseErrorCount ? "working" : "success"
     );
 }
 
 function renderQualityTable(sensors) {
     const body = document.getElementById("qualityTableBody");
+    document.getElementById("qualityEmpty").hidden = true;
     Object.keys(SENSOR_CONFIG).forEach(sensor => {
         const config = SENSOR_CONFIG[sensor];
         const stats = sensors[sensor];
@@ -360,6 +362,7 @@ function renderQualityTable(sensors) {
 function renderPreviewTable(headers, rows) {
     const head = document.getElementById("tableHead");
     const body = document.getElementById("tableBody");
+    document.getElementById("previewEmpty").hidden = true;
     const headerRow = document.createElement("tr");
     headers.forEach(header => {
         const cell = document.createElement("th");

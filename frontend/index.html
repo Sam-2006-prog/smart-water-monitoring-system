@@ -3,41 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="description" content="AQUORA monitors drinking-water pipeline quality with sensor analysis, contamination screening, and smart-valve control.">
+    <meta name="theme-color" content="#f5f8fc">
     <title>AQUORA | Smart Water Monitoring</title>
-
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
+<a class="skip-link" href="#main-content">Skip to content</a>
+
 <!-- NAVBAR -->
 <header class="navbar">
-
-    <div class="logo">
-        💧 AQUORA
+    <a class="logo" href="index.html" aria-label="AQUORA home">
+        <span class="logo-name"><svg class="icon logo-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 5.5 11a7 7 0 1 0 13 0L12 3Z"/><path d="M9 15a3.5 3.5 0 0 0 3 2"/></svg>AQUORA</span>
         <span>SMART WATER</span>
-    </div>
-
-    <nav>
-        <a href="index.html" class="active">Home</a>
-        <a href="architecture.html">Proposed Architecture</a>
-        <a href="dashboard.html">Dashboard</a>
+    </a>
+    <nav aria-label="Primary navigation">
+        <a href="index.html" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg>Home</a>
+        <a href="architecture.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg>Proposed Architecture</a>
+        <a href="dashboard.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg>Dashboard</a>
     </nav>
-
 </header>
 
-
+<main id="main-content">
 <!-- HERO -->
-<section class="hero">
+<section class="hero" aria-labelledby="home-title">
 
     <div class="hero-content">
 
-        <div class="small-label">
+        <div class="small-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 5.5 11a7 7 0 1 0 13 0L12 3Z"/></svg>
             SMART IoT WATER MONITORING
         </div>
 
-        <h1>
+        <h1 id="home-title">
             Smart Drinking Water
             <span>Pipeline Monitoring</span>
         </h1>
@@ -51,11 +50,11 @@
         <div class="hero-buttons">
 
             <a href="dashboard.html" class="primary-btn">
-                Open Dashboard →
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Open Dashboard
             </a>
 
             <a href="architecture.html" class="secondary-btn">
-                View Architecture
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg>View Architecture
             </a>
 
         </div>
@@ -65,38 +64,36 @@
 
     <div class="hero-card">
 
-        <div class="status-dot"></div>
+        <div class="monitor-title"><span class="status-dot" aria-hidden="true"></span><h3>Water Safety Monitor</h3></div>
 
-        <h3>Water Safety Monitor</h3>
-
-        <p>Continuous Quality Analysis</p>
+        <p><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h4l2.5-7 5 14 2.5-7H21"/></svg>Continuous Quality Analysis</p>
 
         <div class="sensor-grid">
 
             <div>
-                <strong>pH</strong>
+                <strong><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M5 8h14M7 16h10"/></svg>pH</strong>
                 <span>6.5–8.5</span>
             </div>
 
             <div>
-                <strong>TDS</strong>
+                <strong><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9 10h6M9 14h6"/></svg>TDS</strong>
                 <span>ppm</span>
             </div>
 
             <div>
-                <strong>Turbidity</strong>
+                <strong><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 5.5 11a7 7 0 1 0 13 0L12 3Z"/><path d="M8.5 14h7"/></svg>Turbidity</strong>
                 <span>NTU</span>
             </div>
 
             <div>
-                <strong>ORP</strong>
+                <strong><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M5 7h14M8 11h8M10 15h4"/></svg>ORP</strong>
                 <span>mV</span>
             </div>
 
         </div>
 
         <div class="safe-message">
-            ✓ Intelligent Water Safety
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="9"/></svg>Intelligent Water Safety
         </div>
 
     </div>
@@ -105,13 +102,13 @@
 
 
 <!-- INTRODUCTION -->
-<section class="section">
+<section class="section" aria-labelledby="system-overview-title">
 
     <div class="section-heading">
 
-        <span>ABOUT THE SYSTEM</span>
+        <span class="section-kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>ABOUT THE SYSTEM</span>
 
-        <h2>
+        <h2 id="system-overview-title">
             One System. Complete Protection.
         </h2>
 
@@ -128,7 +125,7 @@
 
         <div class="feature-card">
 
-            <div class="feature-icon">◉</div>
+            <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h4l2.5-7 5 14 2.5-7H21"/></svg></div>
 
             <h3>Real-Time Monitoring</h3>
 
@@ -142,7 +139,7 @@
 
         <div class="feature-card">
 
-            <div class="feature-icon">AI</div>
+            <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z"/></svg></div>
 
             <h3>AI Contamination Detection</h3>
 
@@ -156,7 +153,7 @@
 
         <div class="feature-card">
 
-            <div class="feature-icon">⚙</div>
+            <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></div>
 
             <h3>Smart Valve Control</h3>
 
@@ -170,7 +167,7 @@
 
         <div class="feature-card">
 
-            <div class="feature-icon">✓</div>
+            <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="9"/></svg></div>
 
             <h3>Purification & Verification</h3>
 
@@ -187,13 +184,13 @@
 
 
 <!-- PROCESS -->
-<section class="process-section">
+<section class="process-section" aria-labelledby="workflow-title">
 
     <div class="section-heading">
 
-        <span>SYSTEM WORKFLOW</span>
+        <span class="section-kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="18" r="2"/><path d="M7 6h4a3 3 0 0 1 3 3v0a3 3 0 0 0 3 3M7 18h4a3 3 0 0 0 3-3v0"/></svg>SYSTEM WORKFLOW</span>
 
-        <h2>From Source to Safe Water</h2>
+        <h2 id="workflow-title">From Source to Safe Water</h2>
 
     </div>
 
@@ -201,7 +198,7 @@
     <div class="process">
 
         <div class="process-step">
-            <div>01</div>
+            <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 5.5 11a7 7 0 1 0 13 0L12 3Z"/></svg><span class="process-number">01</span></div>
             <h3>Water Source</h3>
             <p>Raw water enters the monitoring pipeline.</p>
         </div>
@@ -209,7 +206,7 @@
         <div class="process-line"></div>
 
         <div class="process-step">
-            <div>02</div>
+            <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><span class="process-number">02</span></div>
             <h3>Sensor Array</h3>
             <p>Water quality parameters are measured.</p>
         </div>
@@ -217,7 +214,7 @@
         <div class="process-line"></div>
 
         <div class="process-step">
-            <div>03</div>
+            <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/></svg><span class="process-number">03</span></div>
             <h3>AI Analysis</h3>
             <p>Sensor patterns are analyzed for contamination.</p>
         </div>
@@ -225,7 +222,7 @@
         <div class="process-line"></div>
 
         <div class="process-step">
-            <div>04</div>
+            <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 20h14M7 20V9l5-5 5 5v11M9 12h6M10 16h4"/></svg><span class="process-number">04</span></div>
             <h3>Purification</h3>
             <p>Suitable treatment is selected.</p>
         </div>
@@ -233,15 +230,15 @@
         <div class="process-line"></div>
 
         <div class="process-step">
-            <div>05</div>
-            <h3>Smart Valve</h3>
+            <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span class="process-number">05</span></div>
+             <h3>Smart Valve</h3>
             <p>Only verified safe water is released.</p>
         </div>
 
     </div>
 
 </section>
-
+</main>
 
 <!-- FOOTER -->
 <footer>
